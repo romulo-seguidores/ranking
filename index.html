@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Gela Guela — Caixa</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
 <style>
+
 *{
     box-sizing:border-box;
     margin:0;
@@ -21,9 +19,9 @@
 }
 
 body{
-    font-family:'Inter',sans-serif;
-    background:#f4f5f7;
-    color:#171717;
+    font-family:Inter,Arial,sans-serif;
+    background:#0b0b0f;
+    color:#fff;
     min-height:100vh;
 }
 
@@ -32,115 +30,85 @@ input{
     font-family:inherit;
 }
 
-button{
-    cursor:pointer;
-}
-
 .header{
-    background:#fff;
-    border-bottom:1px solid #e7e7e7;
-    position:sticky;
-    top:0;
-    z-index:50;
+    background:#111116;
+    border-bottom:1px solid #27272e;
+    padding:20px;
 }
 
 .header-content{
     max-width:1200px;
     margin:auto;
-    padding:18px 20px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:20px;
-}
-
-.logo-area{
-    display:flex;
-    align-items:center;
-    gap:13px;
+    gap:15px;
 }
 
 .logo{
-    width:46px;
-    height:46px;
-    border-radius:13px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
     background:#ff1744;
-    color:white;
     display:flex;
     align-items:center;
     justify-content:center;
     font-size:22px;
-    font-weight:800;
 }
 
-.logo-text h1{
-    font-size:20px;
-    font-weight:800;
+.logo h1{
+    font-size:21px;
 }
 
-.logo-text span{
-    color:#777;
+.logo span{
+    display:block;
+    color:#888892;
     font-size:12px;
+    margin-top:3px;
 }
 
 .status{
     display:flex;
     align-items:center;
     gap:8px;
-    font-size:12px;
-    font-weight:600;
-    color:#666;
+    color:#9999a3;
+    font-size:13px;
 }
 
 .status-dot{
-    width:9px;
-    height:9px;
+    width:8px;
+    height:8px;
     border-radius:50%;
-    background:#aaa;
+    background:#666;
 }
 
-.status.online .status-dot{
-    background:#19b95a;
-}
-
-.status.offline .status-dot{
-    background:#e53935;
+.status-dot.online{
+    background:#20d47a;
 }
 
 .container{
     max-width:1200px;
     margin:auto;
-    padding:25px 20px 50px;
-}
-
-.page-title{
-    margin-bottom:22px;
-}
-
-.page-title h2{
-    font-size:27px;
-    font-weight:800;
-}
-
-.page-title p{
-    color:#777;
-    margin-top:5px;
-    font-size:14px;
+    padding:25px 18px 50px;
 }
 
 .grid{
     display:grid;
-    grid-template-columns:1.2fr .8fr;
-    gap:20px;
-    align-items:start;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
 }
 
 .card{
-    background:#fff;
-    border:1px solid #e7e7e7;
-    border-radius:18px;
-    padding:22px;
-    box-shadow:0 4px 18px rgba(0,0,0,.035);
+    background:#111116;
+    border:1px solid #27272e;
+    border-radius:16px;
+    padding:20px;
 }
 
 .card-title{
@@ -148,46 +116,44 @@ button{
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    margin-bottom:18px;
+    margin-bottom:20px;
 }
 
 .card-title h3{
     font-size:17px;
-    font-weight:800;
 }
 
 .card-title span{
+    color:#888892;
     font-size:12px;
-    color:#999;
 }
 
 .label{
     display:block;
-    font-size:12px;
-    font-weight:700;
-    color:#555;
+    color:#aaaab4;
+    font-size:13px;
     margin-bottom:7px;
 }
 
 .input{
     width:100%;
-    height:48px;
-    border:1px solid #ddd;
-    border-radius:11px;
-    padding:0 14px;
+    height:46px;
+    border:1px solid #303038;
+    background:#19191f;
+    color:#fff;
+    border-radius:10px;
+    padding:0 13px;
     outline:none;
-    font-size:15px;
-    background:#fff;
-    transition:.2s;
+    font-size:14px;
 }
 
 .input:focus{
     border-color:#ff1744;
-    box-shadow:0 0 0 3px rgba(255,23,68,.08);
+    box-shadow:0 0 0 3px rgba(255,23,68,.10);
 }
 
 .form-group{
-    margin-bottom:15px;
+    margin-bottom:14px;
 }
 
 .form-row{
@@ -197,208 +163,179 @@ button{
 }
 
 .btn{
-    height:47px;
-    border:none;
-    border-radius:11px;
-    padding:0 17px;
+    border:0;
+    border-radius:10px;
+    min-height:45px;
+    padding:0 16px;
+    cursor:pointer;
     font-weight:700;
-    font-size:14px;
-    transition:.18s;
+    transition:.15s;
 }
 
-.btn:active{
-    transform:scale(.98);
+.btn:hover{
+    transform:translateY(-1px);
 }
 
 .btn-primary{
     background:#ff1744;
-    color:white;
-}
-
-.btn-primary:hover{
-    background:#e9143d;
+    color:#fff;
 }
 
 .btn-secondary{
-    background:#f0f1f3;
-    color:#222;
-}
-
-.btn-secondary:hover{
-    background:#e5e6e8;
+    background:#27272e;
+    color:#fff;
 }
 
 .btn-danger{
-    background:#fff0f2;
-    color:#e4002b;
+    background:#32141b;
+    color:#ff6d87;
 }
 
-.btn-danger:hover{
-    background:#ffe1e6;
+.btn-small{
+    min-height:34px;
+    padding:0 10px;
+    font-size:12px;
 }
 
 .btn-full{
     width:100%;
 }
 
-.sum-area{
-    margin-top:5px;
-}
-
-.sum-input{
-    font-size:18px;
-    font-weight:600;
-    height:56px;
-}
-
-.sum-help{
-    font-size:12px;
-    color:#888;
-    margin-top:7px;
-}
-
-.sum-actions{
+.sum-input-area{
     display:flex;
     gap:10px;
-    margin-top:12px;
 }
 
-.sum-actions .btn{
+.sum-input-area .input{
     flex:1;
 }
 
-.selected-orders{
-    margin-top:20px;
+.sum-help{
+    color:#777782;
+    font-size:12px;
+    margin-top:9px;
 }
 
-.selected-title{
-    font-size:12px;
+.total-box{
+    margin-top:20px;
+    background:#19191f;
+    border:1px solid #303038;
+    border-radius:14px;
+    padding:18px;
+}
+
+.total-label{
+    color:#888892;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.total-value{
+    font-size:32px;
     font-weight:800;
-    color:#666;
-    margin-bottom:9px;
-    text-transform:uppercase;
-    letter-spacing:.4px;
+    margin-top:5px;
+    color:#fff;
 }
 
 .selected-list{
+    margin-top:15px;
     display:flex;
     flex-direction:column;
-    gap:7px;
+    gap:8px;
 }
 
 .selected-item{
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    padding:11px 13px;
-    border:1px solid #eee;
+    align-items:center;
+    gap:12px;
+    background:#19191f;
+    border:1px solid #292930;
     border-radius:10px;
-    background:#fafafa;
+    padding:11px 13px;
 }
 
-.selected-item .number{
+.selected-info{
+    min-width:0;
+}
+
+.selected-number{
     font-weight:800;
+    font-size:14px;
 }
 
-.selected-item .value{
-    font-weight:700;
-}
-
-.selected-item.missing{
-    background:#fff5f5;
-    border-color:#ffd6d6;
-}
-
-.selected-item.missing .value{
-    color:#e53935;
-}
-
-.total-box{
-    margin-top:18px;
-    border-radius:15px;
-    background:#171717;
-    color:white;
-    padding:18px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-}
-
-.total-label{
-    color:#aaa;
+.selected-name{
+    color:#9999a3;
     font-size:12px;
-    font-weight:600;
-}
-
-.total-value{
-    font-size:29px;
-    font-weight:800;
     margin-top:3px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
 }
 
-.register-form{
-    margin-top:2px;
+.selected-value{
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.empty{
+    color:#777782;
+    text-align:center;
+    padding:25px 10px;
+    font-size:13px;
 }
 
 .list-card{
-    margin-top:20px;
+    margin-top:18px;
 }
 
 .search-box{
-    position:relative;
-}
-
-.search-box input{
-    padding-left:40px;
-}
-
-.search-icon{
-    position:absolute;
-    left:14px;
-    top:50%;
-    transform:translateY(-50%);
-    color:#999;
-    font-size:15px;
+    margin-bottom:15px;
 }
 
 .table-wrapper{
+    width:100%;
     overflow-x:auto;
-    margin-top:5px;
 }
 
 table{
     width:100%;
     border-collapse:collapse;
-    min-width:600px;
+    min-width:650px;
 }
 
-thead th{
+th{
     text-align:left;
-    padding:13px 12px;
+    color:#777782;
     font-size:11px;
-    color:#888;
     text-transform:uppercase;
-    letter-spacing:.4px;
-    border-bottom:1px solid #eee;
+    letter-spacing:.5px;
+    padding:12px;
+    border-bottom:1px solid #292930;
 }
 
-tbody td{
-    padding:14px 12px;
-    border-bottom:1px solid #f0f0f0;
-    font-size:14px;
-}
-
-tbody tr:last-child td{
-    border-bottom:none;
+td{
+    padding:13px 12px;
+    border-bottom:1px solid #202027;
+    font-size:13px;
 }
 
 .order-number{
     font-weight:800;
 }
 
+.order-name{
+    font-weight:600;
+}
+
 .order-value{
     font-weight:700;
+}
+
+.date{
+    color:#888892;
+    font-size:12px;
 }
 
 .actions{
@@ -406,233 +343,185 @@ tbody tr:last-child td{
     gap:7px;
 }
 
-.action-btn{
-    height:34px;
-    border:0;
-    border-radius:8px;
-    padding:0 10px;
-    font-size:12px;
-    font-weight:700;
-}
-
-.edit-btn{
-    background:#f1f1f1;
-    color:#333;
-}
-
-.delete-btn{
-    background:#fff0f2;
-    color:#e4002b;
-}
-
-.empty{
-    text-align:center;
-    padding:35px 15px;
-    color:#999;
-    font-size:14px;
-}
-
 .counter{
-    background:#f1f1f1;
+    background:#24242b;
     border-radius:20px;
-    padding:6px 10px;
-    font-size:11px;
-    font-weight:700;
-    color:#666;
+    padding:5px 9px;
 }
 
 .toast-container{
     position:fixed;
     right:18px;
     bottom:18px;
-    z-index:100;
+    z-index:1000;
     display:flex;
     flex-direction:column;
-    gap:9px;
+    gap:8px;
 }
 
 .toast{
-    background:#171717;
-    color:#fff;
-    padding:13px 16px;
+    background:#19191f;
+    border:1px solid #303038;
     border-radius:10px;
+    padding:13px 15px;
+    min-width:250px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
     font-size:13px;
-    font-weight:600;
-    box-shadow:0 8px 25px rgba(0,0,0,.2);
-    animation:toastIn .2s ease;
 }
 
 .toast.success{
-    background:#159447;
+    border-color:#1f8f5c;
 }
 
 .toast.error{
-    background:#d9213f;
+    border-color:#a52b42;
 }
 
-@keyframes toastIn{
-    from{
-        opacity:0;
-        transform:translateY(10px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
+@media(max-width:800px){
 
-@media(max-width:850px){
     .grid{
         grid-template-columns:1fr;
     }
+
 }
 
-@media(max-width:600px){
+@media(max-width:550px){
+
     .header-content{
-        padding:14px 15px;
+        align-items:flex-start;
     }
 
-    .container{
-        padding:20px 14px 40px;
-    }
-
-    .page-title h2{
-        font-size:23px;
-    }
-
-    .card{
-        padding:17px;
-        border-radius:15px;
+    .status{
+        font-size:11px;
     }
 
     .form-row{
         grid-template-columns:1fr;
+        gap:0;
     }
 
-    .sum-actions{
+    .card{
+        padding:15px;
+    }
+
+    .sum-input-area{
         flex-direction:column;
     }
 
     .total-value{
-        font-size:25px;
+        font-size:28px;
     }
 
-    .logo{
-        width:42px;
-        height:42px;
-    }
 }
+
 </style>
 </head>
 
+
 <body>
 
+
 <header class="header">
+
     <div class="header-content">
 
-        <div class="logo-area">
-            <div class="logo">GG</div>
+        <div class="logo">
 
-            <div class="logo-text">
-                <h1>Gela Guela</h1>
-                <span>Sistema de Caixa</span>
+            <div class="logo-icon">
+                🍧
             </div>
+
+            <div>
+                <h1>Gela Guela</h1>
+                <span>Sistema de caixa</span>
+            </div>
+
         </div>
 
-        <div id="connectionStatus" class="status">
-            <span class="status-dot"></span>
-            <span id="connectionText">Conectando...</span>
+
+        <div class="status">
+
+            <span id="statusDot" class="status-dot"></span>
+
+            <span id="statusText">
+                Conectando...
+            </span>
+
         </div>
 
     </div>
+
 </header>
 
 
 <main class="container">
 
-    <div class="page-title">
-        <h2>Caixa</h2>
-        <p>Cadastre os pedidos e some vários pedidos de uma vez.</p>
-    </div>
-
 
     <div class="grid">
 
+
         <!-- SOMAR PEDIDOS -->
+
         <section class="card">
 
             <div class="card-title">
+
                 <h3>Somar pedidos</h3>
-                <span>Caixa</span>
+
+                <span>
+                    Caixa
+                </span>
+
             </div>
 
-            <div class="sum-area">
 
-                <label class="label">
-                    Números dos pedidos
-                </label>
+            <label class="label">
+                Números dos pedidos
+            </label>
+
+
+            <div class="sum-input-area">
 
                 <input
-                    id="entradaPedidos"
-                    class="input sum-input"
+                    id="pedidosParaSomar"
+                    class="input"
                     type="text"
                     placeholder="Ex.: 1, 3, 7"
                     autocomplete="off"
                 >
 
-                <div class="sum-help">
-                    Você pode separar por vírgula, espaço ou +.
-                </div>
-
-                <div class="sum-actions">
-
-                    <button
-                        class="btn btn-primary"
-                        onclick="somarPedidos()"
-                    >
-                        Somar pedidos
-                    </button>
-
-                    <button
-                        class="btn btn-secondary"
-                        onclick="limparSoma()"
-                    >
-                        Limpar
-                    </button>
-
-                </div>
+                <button
+                    class="btn btn-primary"
+                    onclick="somarPedidos()"
+                >
+                    Somar
+                </button>
 
             </div>
 
 
-            <div class="selected-orders">
+            <div class="sum-help">
+                Digite os números separados por vírgula, espaço ou +.
+            </div>
 
-                <div class="selected-title">
-                    Pedidos selecionados
-                </div>
 
-                <div
-                    id="pedidosSelecionados"
-                    class="selected-list"
-                >
-                    <div class="empty">
-                        Digite os números dos pedidos para começar.
-                    </div>
-                </div>
+            <div id="pedidosSelecionados"
+                 class="selected-list">
 
             </div>
 
 
             <div class="total-box">
 
-                <div>
-                    <div class="total-label">
-                        TOTAL
-                    </div>
+                <div class="total-label">
+                    TOTAL
+                </div>
 
-                    <div id="totalValor" class="total-value">
-                        R$ 0,00
-                    </div>
+                <div
+                    id="totalValor"
+                    class="total-value"
+                >
+                    R$ 0,00
                 </div>
 
             </div>
@@ -640,17 +529,48 @@ tbody tr:last-child td{
         </section>
 
 
-        <!-- CADASTRAR PEDIDO -->
+
+        <!-- CADASTRAR -->
+
         <section class="card">
 
             <div class="card-title">
+
                 <h3>Cadastrar pedido</h3>
-                <span>Novo / editar</span>
+
+                <span>
+                    Novo / editar
+                </span>
+
             </div>
+
 
             <div class="register-form">
 
+
+                <!-- NOME -->
+
+                <div class="form-group">
+
+                    <label class="label">
+                        Nome do pedido
+                    </label>
+
+                    <input
+                        id="nomePedido"
+                        class="input"
+                        type="text"
+                        placeholder="Ex.: X-Tudo"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
                 <div class="form-row">
+
+
+                    <!-- NÚMERO -->
 
                     <div class="form-group">
 
@@ -669,6 +589,8 @@ tbody tr:last-child td{
 
                     </div>
 
+
+                    <!-- VALOR -->
 
                     <div class="form-group">
 
@@ -714,14 +636,21 @@ tbody tr:last-child td{
     </div>
 
 
-    <!-- LISTA DE PEDIDOS -->
+
+    <!-- LISTA -->
+
     <section class="card list-card">
 
         <div class="card-title">
 
-            <h3>Pedidos cadastrados</h3>
+            <h3>
+                Pedidos cadastrados
+            </h3>
 
-            <span id="contadorPedidos" class="counter">
+            <span
+                id="contadorPedidos"
+                class="counter"
+            >
                 0 pedidos
             </span>
 
@@ -730,15 +659,11 @@ tbody tr:last-child td{
 
         <div class="search-box">
 
-            <span class="search-icon">
-                🔎
-            </span>
-
             <input
                 id="pesquisaPedidos"
                 class="input"
                 type="text"
-                placeholder="Pesquisar número do pedido..."
+                placeholder="Pesquisar pedido ou nome..."
                 oninput="renderizarPedidos()"
             >
 
@@ -750,13 +675,33 @@ tbody tr:last-child td{
             <table>
 
                 <thead>
+
                     <tr>
-                        <th>Pedido</th>
-                        <th>Valor</th>
-                        <th>Data</th>
-                        <th>Ações</th>
+
+                        <th>
+                            Pedido
+                        </th>
+
+                        <th>
+                            Nome
+                        </th>
+
+                        <th>
+                            Valor
+                        </th>
+
+                        <th>
+                            Data
+                        </th>
+
+                        <th>
+                            Ações
+                        </th>
+
                     </tr>
+
                 </thead>
+
 
                 <tbody id="listaPedidos">
 
@@ -771,234 +716,385 @@ tbody tr:last-child td{
 </main>
 
 
-<div id="toastContainer" class="toast-container"></div>
+<div
+    id="toastContainer"
+    class="toast-container"
+></div>
+
 
 
 <script>
+
 
 /* =========================================================
    FIREBASE
 ========================================================= */
 
+
 const firebaseConfig = {
-    apiKey: "AIzaSyCWw0TPhKAjPeL3bvd-BzaQYG5SJNtxsL4",
-    authDomain: "gincanaescola-d4f8c.firebaseapp.com",
-    databaseURL: "https://gincanaescola-d4f8c-default-rtdb.firebaseio.com",
-    projectId: "gincanaescola-d4f8c",
-    storageBucket: "gincanaescola-d4f8c.firebasestorage.app",
-    messagingSenderId: "398666603611",
-    appId: "1:398666603611:web:747110504778fc85a2337e",
-    measurementId: "G-TEH737FZHZ"
+
+    apiKey:
+        "AIzaSyCWw0TPhKAjPeL3bvd-BzaQYG5SJNtxsL4",
+
+    authDomain:
+        "gincanaescola-d4f8c.firebaseapp.com",
+
+    databaseURL:
+        "https://gincanaescola-d4f8c-default-rtdb.firebaseio.com",
+
+    projectId:
+        "gincanaescola-d4f8c",
+
+    storageBucket:
+        "gincanaescola-d4f8c.firebasestorage.app",
+
+    messagingSenderId:
+        "398666603611",
+
+    appId:
+        "1:398666603611:web:747110504778fc85a2337e",
+
+    measurementId:
+        "G-TEH737FZHZ"
+
 };
 
 
 firebase.initializeApp(firebaseConfig);
 
-const database = firebase.database();
+
+const database =
+    firebase.database();
+
 
 /*
-   Banco separado para o Gela Guela.
-   Não interfere no antigo "store_db".
+    Banco separado do Gela Guela.
 */
-const pedidosRef = database.ref("gela_guela/pedidos");
+
+const pedidosRef =
+    database.ref("gela_guela/pedidos");
+
 
 
 /* =========================================================
    VARIÁVEIS
 ========================================================= */
 
+
 let pedidos = {};
+
 let pedidoEditando = null;
+
 
 
 /* =========================================================
    CONEXÃO
 ========================================================= */
 
-const connectionRef = database.ref(".info/connected");
 
-connectionRef.on("value", function(snapshot){
+const connectionRef =
+    database.ref(".info/connected");
 
-    const status = document.getElementById("connectionStatus");
-    const text = document.getElementById("connectionText");
 
-    if(snapshot.val() === true){
+connectionRef.on(
+    "value",
+    function(snapshot){
 
-        status.classList.add("online");
-        status.classList.remove("offline");
+        const online =
+            snapshot.val() === true;
 
-        text.textContent = "Online";
+        const dot =
+            document.getElementById("statusDot");
 
-    }else{
+        const text =
+            document.getElementById("statusText");
 
-        status.classList.remove("online");
-        status.classList.add("offline");
 
-        text.textContent = "Offline";
+        if(online){
+
+            dot.classList.add("online");
+
+            text.textContent =
+                "Online";
+
+        }else{
+
+            dot.classList.remove("online");
+
+            text.textContent =
+                "Offline";
+
+        }
+
     }
+);
 
-});
 
 
 /* =========================================================
-   CARREGAR PEDIDOS EM TEMPO REAL
+   OBSERVAR PEDIDOS
 ========================================================= */
 
-pedidosRef.on("value", function(snapshot){
 
-    pedidos = snapshot.val() || {};
+pedidosRef.on(
+    "value",
+    function(snapshot){
 
-    renderizarPedidos();
+        pedidos =
+            snapshot.val() || {};
 
-    /*
-       Se já houver algo digitado na soma,
-       recalcula automaticamente.
-    */
-    const entrada = document.getElementById("entradaPedidos").value.trim();
+        renderizarPedidos();
 
-    if(entrada){
-        somarPedidos(false);
+    },
+    function(error){
+
+        mostrarToast(
+            "Erro ao carregar os pedidos.",
+            "error"
+        );
+
+        console.error(error);
+
     }
+);
 
-});
 
 
 /* =========================================================
    MOEDA
 ========================================================= */
 
+
 function formatarMoeda(valor){
 
-    return new Intl.NumberFormat("pt-BR", {
-        style:"currency",
-        currency:"BRL"
-    }).format(Number(valor) || 0);
+    return new Intl.NumberFormat(
+        "pt-BR",
+        {
+            style:"currency",
+            currency:"BRL"
+        }
+    ).format(Number(valor) || 0);
 
 }
+
+
+
+/* =========================================================
+   CONVERTER VALOR
+========================================================= */
+
+
+function converterValor(valor){
+
+    if(valor === null ||
+       valor === undefined){
+
+        return NaN;
+
+    }
+
+
+    valor =
+        String(valor)
+        .trim();
+
+
+    if(!valor){
+
+        return NaN;
+
+    }
+
+
+    /*
+       Aceita:
+
+       15
+       15,50
+       15.50
+       1.250,50
+    */
+
+
+    if(
+        valor.includes(",") &&
+        valor.includes(".")
+    ){
+
+        valor =
+            valor
+            .replace(/\./g,"")
+            .replace(",", ".");
+
+    }else{
+
+        valor =
+            valor.replace(",", ".");
+
+    }
+
+
+    return parseFloat(valor);
+
+}
+
+
+
+/* =========================================================
+   ESCAPAR HTML
+========================================================= */
+
+
+function escapeHtml(text){
+
+    return String(text ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
 
 
 /* =========================================================
    DATA
 ========================================================= */
 
+
 function formatarData(timestamp){
 
     if(!timestamp){
+
         return "-";
+
     }
 
-    const data = new Date(timestamp);
 
-    return data.toLocaleDateString("pt-BR") +
-        " " +
-        data.toLocaleTimeString("pt-BR", {
+    const data =
+        new Date(timestamp);
+
+
+    return data.toLocaleString(
+        "pt-BR",
+        {
+            day:"2-digit",
+            month:"2-digit",
+            year:"numeric",
             hour:"2-digit",
             minute:"2-digit"
-        });
+        }
+    );
 
 }
+
 
 
 /* =========================================================
    TOAST
 ========================================================= */
 
-function mostrarToast(mensagem, tipo = ""){
 
-    const container = document.getElementById("toastContainer");
+function mostrarToast(
+    mensagem,
+    tipo = "success"
+){
 
-    const toast = document.createElement("div");
+    const container =
+        document.getElementById(
+            "toastContainer"
+        );
 
-    toast.className = "toast " + tipo;
 
-    toast.textContent = mensagem;
+    const toast =
+        document.createElement("div");
+
+
+    toast.className =
+        "toast " + tipo;
+
+
+    toast.textContent =
+        mensagem;
+
 
     container.appendChild(toast);
 
-    setTimeout(function(){
 
-        toast.style.opacity = "0";
-        toast.style.transform = "translateY(10px)";
+    setTimeout(
+        function(){
 
-        setTimeout(function(){
             toast.remove();
-        },200);
 
-    },2500);
-
-}
-
-
-/* =========================================================
-   VALOR
-========================================================= */
-
-function converterValor(valor){
-
-    if(typeof valor !== "string"){
-        valor = String(valor);
-    }
-
-    valor = valor
-        .trim()
-        .replace(/\s/g,"")
-        .replace("R$","");
-
-    /*
-       Aceita:
-
-       15,50
-       15.50
-       R$15,50
-    */
-
-    if(valor.includes(",") && valor.includes(".")){
-
-        /*
-           Exemplo:
-           1.250,50
-        */
-
-        valor = valor
-            .replace(/\./g,"")
-            .replace(",", ".");
-
-    }else{
-
-        valor = valor.replace(",", ".");
-
-    }
-
-    const numero = parseFloat(valor);
-
-    return numero;
+        },
+        3000
+    );
 
 }
 
 
+
 /* =========================================================
-   SALVAR / ATUALIZAR PEDIDO
+   SALVAR / ATUALIZAR
 ========================================================= */
+
 
 async function salvarPedido(){
 
+    const nomeInput =
+        document.getElementById(
+            "nomePedido"
+        );
+
+
     const numeroInput =
-        document.getElementById("numeroPedido");
+        document.getElementById(
+            "numeroPedido"
+        );
+
 
     const valorInput =
-        document.getElementById("valorPedido");
-
-    const numero = parseInt(
-        numeroInput.value,
-        10
-    );
-
-    const valor = converterValor(
-        valorInput.value
-    );
+        document.getElementById(
+            "valorPedido"
+        );
 
 
-    if(!Number.isInteger(numero) || numero <= 0){
+    const nome =
+        nomeInput.value.trim();
+
+
+    const numero =
+        parseInt(
+            numeroInput.value,
+            10
+        );
+
+
+    const valor =
+        converterValor(
+            valorInput.value
+        );
+
+
+    if(!nome){
+
+        mostrarToast(
+            "Digite o nome do pedido.",
+            "error"
+        );
+
+        nomeInput.focus();
+
+        return;
+
+    }
+
+
+    if(
+        !Number.isInteger(numero) ||
+        numero <= 0
+    ){
 
         mostrarToast(
             "Digite um número de pedido válido.",
@@ -1008,10 +1104,14 @@ async function salvarPedido(){
         numeroInput.focus();
 
         return;
+
     }
 
 
-    if(!Number.isFinite(valor) || valor < 0){
+    if(
+        !Number.isFinite(valor) ||
+        valor < 0
+    ){
 
         mostrarToast(
             "Digite um valor válido.",
@@ -1021,29 +1121,43 @@ async function salvarPedido(){
         valorInput.focus();
 
         return;
+
     }
 
 
-    const chave = String(numero);
+    const chave =
+        String(numero);
 
-    const jaExiste = pedidos[chave] !== undefined;
+
+    const jaExiste =
+        pedidos[chave] !== undefined;
 
 
     /*
-       Se estiver criando um novo pedido
-       e já existir, pergunta se quer atualizar.
+       Se já existir e não estiver
+       sendo editado, pergunta.
     */
 
-    if(jaExiste && pedidoEditando === null){
+    if(
+        jaExiste &&
+        pedidoEditando === null
+    ){
 
-        const confirmar = confirm(
-            "O pedido #" +
-            numero +
-            " já existe.\n\nDeseja atualizar o valor dele?"
-        );
+        const confirmar =
+            confirm(
+                "O pedido #" +
+                numero +
+                " já existe.\n\n" +
+                "Nome atual: " +
+                (pedidos[chave].nome || "Sem nome") +
+                "\n\nDeseja atualizar esse pedido?"
+            );
+
 
         if(!confirmar){
+
             return;
+
         }
 
     }
@@ -1051,32 +1165,46 @@ async function salvarPedido(){
 
     try{
 
-        await pedidosRef.child(chave).set({
+        await pedidosRef
+            .child(chave)
+            .set({
 
-            numero:numero,
+                numero:numero,
 
-            valor:Number(valor.toFixed(2)),
+                nome:nome,
 
-            criadoEm:
-                pedidos[chave]?.criadoEm ||
-                Date.now(),
+                valor:
+                    Number(
+                        valor.toFixed(2)
+                    ),
 
-            atualizadoEm:Date.now()
+                criadoEm:
+                    pedidos[chave]?.criadoEm ||
+                    Date.now(),
 
-        });
+                atualizadoEm:
+                    Date.now()
+
+            });
 
 
-        if(pedidoEditando !== null){
+        if(
+            pedidoEditando !== null
+        ){
 
             mostrarToast(
-                "Pedido #" + numero + " atualizado.",
+                "Pedido #" +
+                numero +
+                " atualizado.",
                 "success"
             );
 
         }else{
 
             mostrarToast(
-                "Pedido #" + numero + " cadastrado.",
+                "Pedido #" +
+                numero +
+                " cadastrado.",
                 "success"
             );
 
@@ -1084,7 +1212,6 @@ async function salvarPedido(){
 
 
         cancelarEdicao();
-
 
     }catch(error){
 
@@ -1100,38 +1227,73 @@ async function salvarPedido(){
 }
 
 
+
 /* =========================================================
-   EDITAR PEDIDO
+   EDITAR
 ========================================================= */
+
 
 function editarPedido(numero){
 
-    const pedido = pedidos[String(numero)];
+    const chave =
+        String(numero);
+
+
+    const pedido =
+        pedidos[chave];
+
 
     if(!pedido){
+
+        mostrarToast(
+            "Pedido não encontrado.",
+            "error"
+        );
+
         return;
+
     }
 
 
-    pedidoEditando = String(numero);
+    pedidoEditando =
+        chave;
 
 
-    document.getElementById("numeroPedido").value =
+    document.getElementById(
+        "nomePedido"
+    ).value =
+        pedido.nome || "";
+
+
+    document.getElementById(
+        "numeroPedido"
+    ).value =
         pedido.numero;
 
-    document.getElementById("valorPedido").value =
-        Number(pedido.valor).toFixed(2).replace(".", ",");
+
+    document.getElementById(
+        "valorPedido"
+    ).value =
+        String(
+            Number(pedido.valor || 0)
+        ).replace(".", ",");
 
 
-    document.getElementById("btnSalvar").textContent =
+    document.getElementById(
+        "btnSalvar"
+    ).textContent =
         "Salvar alterações";
 
 
-    document.getElementById("btnCancelarEdicao").style.display =
+    document.getElementById(
+        "btnCancelarEdicao"
+    ).style.display =
         "block";
 
 
-    document.getElementById("numeroPedido").focus();
+    document.getElementById(
+        "nomePedido"
+    ).focus();
 
 
     window.scrollTo({
@@ -1142,88 +1304,120 @@ function editarPedido(numero){
 }
 
 
+
 /* =========================================================
    CANCELAR EDIÇÃO
 ========================================================= */
 
+
 function cancelarEdicao(){
 
-    pedidoEditando = null;
+    pedidoEditando =
+        null;
 
 
-    document.getElementById("numeroPedido").value = "";
+    document.getElementById(
+        "nomePedido"
+    ).value =
+        "";
 
-    document.getElementById("valorPedido").value = "";
+
+    document.getElementById(
+        "numeroPedido"
+    ).value =
+        "";
 
 
-    document.getElementById("btnSalvar").textContent =
+    document.getElementById(
+        "valorPedido"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "btnSalvar"
+    ).textContent =
         "Adicionar pedido";
 
 
-    document.getElementById("btnCancelarEdicao").style.display =
+    document.getElementById(
+        "btnCancelarEdicao"
+    ).style.display =
         "none";
 
 }
 
 
+
 /* =========================================================
-   EXCLUIR PEDIDO
+   EXCLUIR
 ========================================================= */
+
 
 async function excluirPedido(numero){
 
-    const pedido = pedidos[String(numero)];
+    const chave =
+        String(numero);
+
+
+    const pedido =
+        pedidos[chave];
+
 
     if(!pedido){
+
         return;
+
     }
 
 
-    const confirmar = confirm(
-        "Excluir o pedido #" +
-        numero +
-        "?\n\nValor: " +
-        formatarMoeda(pedido.valor)
-    );
+    const confirmar =
+        confirm(
+            "Excluir o pedido #" +
+            numero +
+            "?\n\n" +
+            (pedido.nome || "Sem nome") +
+            "\n" +
+            formatarMoeda(pedido.valor)
+        );
 
 
     if(!confirmar){
+
         return;
+
     }
 
 
     try{
 
         await pedidosRef
-            .child(String(numero))
+            .child(chave)
             .remove();
 
 
-        mostrarToast(
-            "Pedido #" + numero + " excluído.",
-            "success"
-        );
-
-
-        /*
-           Se estava editando o mesmo pedido,
-           limpa o formulário.
-        */
-
         if(
-            pedidoEditando !== null &&
-            String(pedidoEditando) === String(numero)
+            pedidoEditando === chave
         ){
+
             cancelarEdicao();
+
         }
 
+
+        mostrarToast(
+            "Pedido #" +
+            numero +
+            " excluído.",
+            "success"
+        );
 
     }catch(error){
 
         console.error(error);
 
         mostrarToast(
-            "Não foi possível excluir o pedido.",
+            "Não foi possível excluir.",
             "error"
         );
 
@@ -1231,422 +1425,456 @@ async function excluirPedido(numero){
 
 }
 
-
-/* =========================================================
-   ESCAPAR HTML
-========================================================= */
-
-function escapeHtml(text){
-
-    return String(text)
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-
-}
 
 
 /* =========================================================
    RENDERIZAR LISTA
 ========================================================= */
 
+
 function renderizarPedidos(){
 
-    const tbody =
-        document.getElementById("listaPedidos");
-
-    const pesquisa =
-        document
-            .getElementById("pesquisaPedidos")
-            .value
-            .trim()
-            .toLowerCase();
-
-
-    let lista = Object.values(pedidos);
-
-
-    /*
-       Ordenar pelo número do pedido
-    */
-
-    lista.sort(function(a,b){
-
-        return Number(a.numero) - Number(b.numero);
-
-    });
-
-
-    /*
-       Pesquisa
-    */
-
-    if(pesquisa){
-
-        lista = lista.filter(function(pedido){
-
-            return String(pedido.numero)
-                .includes(pesquisa);
-
-        });
-
-    }
-
-
-    document.getElementById("contadorPedidos").textContent =
-        Object.keys(pedidos).length +
-        (
-            Object.keys(pedidos).length === 1
-                ? " pedido"
-                : " pedidos"
+    const lista =
+        document.getElementById(
+            "listaPedidos"
         );
 
 
-    if(lista.length === 0){
+    const pesquisa =
+        document.getElementById(
+            "pesquisaPedidos"
+        )
+        .value
+        .trim()
+        .toLowerCase();
 
-        tbody.innerHTML = `
+
+    let listaPedidos =
+        Object.values(pedidos);
+
+
+    listaPedidos =
+        listaPedidos.filter(
+            function(pedido){
+
+                const numero =
+                    String(
+                        pedido.numero || ""
+                    );
+
+
+                const nome =
+                    String(
+                        pedido.nome || ""
+                    )
+                    .toLowerCase();
+
+
+                return (
+                    numero.includes(pesquisa) ||
+                    nome.includes(pesquisa)
+                );
+
+            }
+        );
+
+
+    listaPedidos.sort(
+        function(a,b){
+
+            return (
+                Number(a.numero || 0) -
+                Number(b.numero || 0)
+            );
+
+        }
+    );
+
+
+    const contador =
+        Object.keys(pedidos).length;
+
+
+    document.getElementById(
+        "contadorPedidos"
+    ).textContent =
+        contador +
+        (
+            contador === 1
+            ? " pedido"
+            : " pedidos"
+        );
+
+
+    if(listaPedidos.length === 0){
+
+        lista.innerHTML = `
             <tr>
-                <td colspan="4">
+                <td colspan="5">
                     <div class="empty">
-                        ${
-                            Object.keys(pedidos).length === 0
-                            ? "Nenhum pedido cadastrado ainda."
-                            : "Nenhum pedido encontrado."
-                        }
+                        Nenhum pedido encontrado.
                     </div>
                 </td>
             </tr>
         `;
 
         return;
+
     }
 
 
-    tbody.innerHTML = lista.map(function(pedido){
+    lista.innerHTML =
+        listaPedidos.map(
+            function(pedido){
 
-        return `
-            <tr>
+                return `
 
-                <td>
-                    <span class="order-number">
-                        #${escapeHtml(pedido.numero)}
-                    </span>
-                </td>
+                    <tr>
 
-                <td>
-                    <span class="order-value">
-                        ${formatarMoeda(pedido.valor)}
-                    </span>
-                </td>
-
-                <td>
-                    ${formatarData(
-                        pedido.atualizadoEm ||
-                        pedido.criadoEm
-                    )}
-                </td>
-
-                <td>
-
-                    <div class="actions">
-
-                        <button
-                            class="action-btn edit-btn"
-                            onclick="editarPedido(${Number(pedido.numero)})"
-                        >
-                            Editar
-                        </button>
-
-                        <button
-                            class="action-btn delete-btn"
-                            onclick="excluirPedido(${Number(pedido.numero)})"
-                        >
-                            Excluir
-                        </button>
-
-                    </div>
-
-                </td>
-
-            </tr>
-        `;
-
-    }).join("");
-
-}
+                        <td>
+                            <span class="order-number">
+                                #${escapeHtml(pedido.numero)}
+                            </span>
+                        </td>
 
 
-/* =========================================================
-   OBTER NÚMEROS DIGITADOS
-========================================================= */
-
-function obterNumerosEntrada(){
-
-    const entrada =
-        document
-            .getElementById("entradaPedidos")
-            .value
-            .trim();
+                        <td>
+                            <span class="order-name">
+                                ${escapeHtml(
+                                    pedido.nome ||
+                                    "Sem nome"
+                                )}
+                            </span>
+                        </td>
 
 
-    if(!entrada){
-        return [];
-    }
+                        <td>
+                            <span class="order-value">
+                                ${formatarMoeda(
+                                    pedido.valor
+                                )}
+                            </span>
+                        </td>
 
 
-    /*
-       Aceita:
-
-       1,3,5
-       1 + 3 + 5
-       1 3 5
-       1;3;5
-       1
-       3
-       5
-    */
-
-    const encontrados =
-        entrada.match(/\d+/g) || [];
+                        <td>
+                            <span class="date">
+                                ${formatarData(
+                                    pedido.atualizadoEm ||
+                                    pedido.criadoEm
+                                )}
+                            </span>
+                        </td>
 
 
-    const numeros = encontrados
-        .map(function(valor){
-            return parseInt(valor,10);
-        })
-        .filter(function(numero){
-            return Number.isInteger(numero) && numero > 0;
-        });
+                        <td>
+
+                            <div class="actions">
+
+                                <button
+                                    class="btn btn-secondary btn-small"
+                                    onclick="editarPedido(${Number(pedido.numero)})"
+                                >
+                                    Editar
+                                </button>
 
 
-    /*
-       Remove números repetidos.
-       Exemplo:
-       1,3,3,5
-       vira:
-       1,3,5
-    */
+                                <button
+                                    class="btn btn-danger btn-small"
+                                    onclick="excluirPedido(${Number(pedido.numero)})"
+                                >
+                                    Excluir
+                                </button>
 
-    return [...new Set(numeros)];
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        )
+        .join("");
 
 }
+
 
 
 /* =========================================================
    SOMAR PEDIDOS
 ========================================================= */
 
-function somarPedidos(mostrarMensagem = true){
 
-    const numeros =
-        obterNumerosEntrada();
+function somarPedidos(){
+
+    const input =
+        document.getElementById(
+            "pedidosParaSomar"
+        );
 
 
-    const container =
-        document.getElementById("pedidosSelecionados");
+    const area =
+        document.getElementById(
+            "pedidosSelecionados"
+        );
 
 
     const totalElement =
-        document.getElementById("totalValor");
+        document.getElementById(
+            "totalValor"
+        );
 
 
-    if(numeros.length === 0){
+    const texto =
+        input.value.trim();
 
-        container.innerHTML = `
-            <div class="empty">
-                Digite os números dos pedidos para começar.
-            </div>
-        `;
+
+    if(!texto){
+
+        area.innerHTML = "";
 
         totalElement.textContent =
-            formatarMoeda(0);
+            "R$ 0,00";
 
         return;
 
     }
 
 
+    /*
+       Aceita:
+
+       1,3,7
+       1 3 7
+       1+3+7
+       1;3;7
+    */
+
+    const numeros =
+        texto
+        .split(/[\s,+;]+/)
+        .map(
+            function(valor){
+
+                return parseInt(
+                    valor,
+                    10
+                );
+
+            }
+        )
+        .filter(
+            function(valor){
+
+                return (
+                    Number.isInteger(valor) &&
+                    valor > 0
+                );
+
+            }
+        );
+
+
+    /*
+       Remove números repetidos.
+    */
+
+    const unicos =
+        [...new Set(numeros)];
+
+
     let total = 0;
 
-    let html = "";
 
-    let encontrados = 0;
+    const itens =
+        unicos.map(
+            function(numero){
 
-    let faltando = 0;
-
-
-    numeros.forEach(function(numero){
-
-        const pedido =
-            pedidos[String(numero)];
+                const pedido =
+                    pedidos[String(numero)];
 
 
-        if(pedido){
+                if(!pedido){
 
-            const valor =
-                Number(pedido.valor) || 0;
+                    return {
+
+                        numero:numero,
+
+                        nome:"Não cadastrado",
+
+                        valor:0,
+
+                        encontrado:false
+
+                    };
+
+                }
 
 
-            total += valor;
+                const valor =
+                    Number(
+                        pedido.valor
+                    ) || 0;
 
-            encontrados++;
+
+                total += valor;
 
 
-            html += `
-                <div class="selected-item">
+                return {
 
-                    <div class="number">
-                        Pedido #${escapeHtml(numero)}
+                    numero:numero,
+
+                    nome:
+                        pedido.nome ||
+                        "Sem nome",
+
+                    valor:valor,
+
+                    encontrado:true
+
+                };
+
+            }
+        );
+
+
+    if(itens.length === 0){
+
+        area.innerHTML = `
+            <div class="empty">
+                Digite números de pedidos válidos.
+            </div>
+        `;
+
+        totalElement.textContent =
+            "R$ 0,00";
+
+        return;
+
+    }
+
+
+    area.innerHTML =
+        itens.map(
+            function(item){
+
+                if(!item.encontrado){
+
+                    return `
+
+                        <div class="selected-item">
+
+                            <div class="selected-info">
+
+                                <div class="selected-number">
+                                    #${escapeHtml(item.numero)}
+                                </div>
+
+                                <div class="selected-name">
+                                    ${escapeHtml(item.nome)}
+                                </div>
+
+                            </div>
+
+                            <div class="selected-value">
+                                Não encontrado
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+
+
+                return `
+
+                    <div class="selected-item">
+
+                        <div class="selected-info">
+
+                            <div class="selected-number">
+                                #${escapeHtml(item.numero)}
+                            </div>
+
+                            <div class="selected-name">
+                                ${escapeHtml(item.nome)}
+                            </div>
+
+                        </div>
+
+                        <div class="selected-value">
+                            ${formatarMoeda(item.valor)}
+                        </div>
+
                     </div>
 
-                    <div class="value">
-                        ${formatarMoeda(valor)}
-                    </div>
+                `;
 
-                </div>
-            `;
-
-        }else{
-
-            faltando++;
-
-
-            html += `
-                <div class="selected-item missing">
-
-                    <div class="number">
-                        Pedido #${escapeHtml(numero)}
-                    </div>
-
-                    <div class="value">
-                        Não cadastrado
-                    </div>
-
-                </div>
-            `;
-
-        }
-
-    });
-
-
-    container.innerHTML = html;
+            }
+        )
+        .join("");
 
 
     totalElement.textContent =
         formatarMoeda(total);
 
+}
 
-    if(
-        mostrarMensagem &&
-        faltando > 0
-    ){
 
-        mostrarToast(
-            encontrados +
-            " pedido(s) encontrado(s) e " +
-            faltando +
-            " não cadastrado(s).",
-            "error"
-        );
 
-    }else if(
-        mostrarMensagem &&
-        encontrados > 0
-    ){
+/* =========================================================
+   ENTER NOS CAMPOS
+========================================================= */
 
-        mostrarToast(
-            "Total calculado com sucesso.",
-            "success"
-        );
+
+document.getElementById(
+    "nomePedido"
+).addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            document.getElementById(
+                "numeroPedido"
+            ).focus();
+
+        }
 
     }
-
-}
-
-
-/* =========================================================
-   LIMPAR SOMA
-========================================================= */
-
-function limparSoma(){
-
-    document.getElementById(
-        "entradaPedidos"
-    ).value = "";
+);
 
 
-    document.getElementById(
-        "pedidosSelecionados"
-    ).innerHTML = `
-        <div class="empty">
-            Digite os números dos pedidos para começar.
-        </div>
-    `;
-
-
-    document.getElementById(
-        "totalValor"
-    ).textContent =
-        formatarMoeda(0);
-
-
-    document.getElementById(
-        "entradaPedidos"
-    ).focus();
-
-}
-
-
-/* =========================================================
-   ENTER NO CAMPO DE SOMA
-========================================================= */
-
-document
-    .getElementById("entradaPedidos")
-    .addEventListener("keydown", function(event){
+document.getElementById(
+    "numeroPedido"
+).addEventListener(
+    "keydown",
+    function(event){
 
         if(event.key === "Enter"){
 
             event.preventDefault();
 
-            somarPedidos();
+            document.getElementById(
+                "valorPedido"
+            ).focus();
 
         }
 
-    });
+    }
+);
 
 
-/* =========================================================
-   ENTER NO NÚMERO DO PEDIDO
-========================================================= */
-
-document
-    .getElementById("numeroPedido")
-    .addEventListener("keydown", function(event){
-
-        if(event.key === "Enter"){
-
-            event.preventDefault();
-
-            document
-                .getElementById("valorPedido")
-                .focus();
-
-        }
-
-    });
-
-
-/* =========================================================
-   ENTER NO VALOR
-========================================================= */
-
-document
-    .getElementById("valorPedido")
-    .addEventListener("keydown", function(event){
+document.getElementById(
+    "valorPedido"
+).addEventListener(
+    "keydown",
+    function(event){
 
         if(event.key === "Enter"){
 
@@ -1656,7 +1884,35 @@ document
 
         }
 
-    });
+    }
+);
+
+
+document.getElementById(
+    "pedidosParaSomar"
+).addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            somarPedidos();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+
+renderizarPedidos();
+
 
 </script>
 

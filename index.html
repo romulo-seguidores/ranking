@@ -2,138 +2,1663 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Store PRO — Marketplace Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gela Guela — Caixa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
 <style>
-:root{--accent:#9b5cff;--accent2:#6d28d9;--ink:#f5f3ff;--muted:#aaa4bd;--bg:#09080e;--panel:#121019;--panel2:#181522;--line:#292337;--green:#22c58b;--red:#ff5277}
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#211238 0,transparent 35%),var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:11px;padding:12px 15px;font-weight:750;transition:transform .18s,border-color .18s,background .18s}button:hover{transform:translateY(-1px)}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 7px 22px #7c3aed30}.dark{background:#282136;color:#fff;border-color:#3a304b}.outline{background:#17131f;border-color:var(--line);color:var(--ink)}.success{background:var(--green);color:#07140f}.danger{background:#421c2b;color:#ff9bb2;border-color:#6b293e}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #332b43;border-radius:10px;background:#0d0b13;color:var(--ink);margin:6px 0 14px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9b5cff20}input::placeholder,textarea::placeholder{color:#777087}label{font-size:12px;font-weight:750;color:#c7bfd9}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.wrap{max-width:1240px;margin:auto;padding:24px}.top{position:sticky;top:0;background:#0d0b13ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:5;display:flex;align-items:center;gap:18px;padding:14px 24px}.brand{font-size:23px;font-weight:950;white-space:nowrap;letter-spacing:-1px}.brand span{color:var(--accent)}.top input{margin:0;max-width:500px}.top .spacer{flex:1}.layout{display:grid;grid-template-columns:225px 1fr;gap:22px}.side,.panel,.card{background:linear-gradient(145deg,#15121e,#100e16);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #00000018}.side{height:max-content;position:sticky;top:84px}.side button{display:block;width:100%;text-align:left;background:transparent;margin:4px 0;color:#b9b1ca;border-color:transparent}.side button:hover{background:#21172f;color:#d8bcff;border-color:#39264f}h1,h2,h3,p{margin-top:0}h1{letter-spacing:-.8px}.hero{background:radial-gradient(ellipse at 85% 15%,#6d28d955,transparent 45%),linear-gradient(120deg,#1a1426,#100d17 75%);border:1px solid #352448;color:white;padding:36px;border-radius:22px;margin-bottom:26px;position:relative;overflow:hidden}.hero p{color:#c4bdd1;max-width:600px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:17px}.product{background:#13101a;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.product:hover{transform:translateY(-4px);border-color:#69429a;box-shadow:0 16px 32px #0004}.product img{width:100%;height:180px;object-fit:cover;background:#1c1726;display:block}.product .pad{padding:15px}.price{font-size:21px;font-weight:900;color:#e1caff}.badge{display:inline-block;border-radius:7px;padding:5px 9px;font-size:10px;font-weight:850;letter-spacing:.4px;background:#2a1c3b;color:#d9b9ff;border:1px solid #432c60}.demo{background:#1b1425;border:1px solid #3a2850;color:#d8c7ee;border-radius:10px;padding:10px 12px;font-size:12px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:linear-gradient(145deg,#181421,#100e16);border:1px solid var(--line);padding:18px;border-radius:15px}.stat b{display:block;font-size:25px;margin-top:7px;color:#e1caff}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.listitem{border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0;background:#15121c}.toastbox{position:fixed;right:16px;top:75px;z-index:30;display:grid;gap:9px;width:min(350px,calc(100% - 32px))}.toast{background:#21192d;border:1px solid #4a3263;color:white;padding:14px;border-radius:12px;box-shadow:0 12px 35px #0008;font-size:13px}.toast small{display:block;color:#d3aaff;font-weight:850;margin-bottom:4px}.steps{display:flex;gap:8px;margin-bottom:16px}.steps span{flex:1;background:#1b1724;padding:9px;text-align:center;border-radius:8px;font-size:12px;color:#aaa1ba}.steps .on{background:#35204b;color:#e1c6ff;font-weight:800}.auth{max-width:590px;margin:36px auto;padding:22px}.auth .panel{padding:29px;background:linear-gradient(150deg,#171321,#100e16)}.small{font-size:11px;color:#8e879e}.empty{padding:35px;text-align:center;color:#aaa1ba;background:#121019;border:1px dashed #3a3049;border-radius:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}hr{border-color:var(--line)!important}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.top{padding:12px;gap:9px;flex-wrap:wrap}.top input{order:3;max-width:none;flex-basis:100%}.top .muted{display:none}.wrap{padding:13px}.stats{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding:23px}.product img{height:150px}.auth{margin:14px auto;padding:10px}.auth .panel{padding:20px}}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f4f5f7;
+    color:#171717;
+    min-height:100vh;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.header{
+    background:#fff;
+    border-bottom:1px solid #e7e7e7;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.header-content{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    border-radius:13px;
+    background:#ff1744;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:800;
+}
+
+.logo-text h1{
+    font-size:20px;
+    font-weight:800;
+}
+
+.logo-text span{
+    color:#777;
+    font-size:12px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:600;
+    color:#666;
+}
+
+.status-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#aaa;
+}
+
+.status.online .status-dot{
+    background:#19b95a;
+}
+
+.status.offline .status-dot{
+    background:#e53935;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:25px 20px 50px;
+}
+
+.page-title{
+    margin-bottom:22px;
+}
+
+.page-title h2{
+    font-size:27px;
+    font-weight:800;
+}
+
+.page-title p{
+    color:#777;
+    margin-top:5px;
+    font-size:14px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:20px;
+    align-items:start;
+}
+
+.card{
+    background:#fff;
+    border:1px solid #e7e7e7;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 4px 18px rgba(0,0,0,.035);
+}
+
+.card-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.card-title h3{
+    font-size:17px;
+    font-weight:800;
+}
+
+.card-title span{
+    font-size:12px;
+    color:#999;
+}
+
+.label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#555;
+    margin-bottom:7px;
+}
+
+.input{
+    width:100%;
+    height:48px;
+    border:1px solid #ddd;
+    border-radius:11px;
+    padding:0 14px;
+    outline:none;
+    font-size:15px;
+    background:#fff;
+    transition:.2s;
+}
+
+.input:focus{
+    border-color:#ff1744;
+    box-shadow:0 0 0 3px rgba(255,23,68,.08);
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.btn{
+    height:47px;
+    border:none;
+    border-radius:11px;
+    padding:0 17px;
+    font-weight:700;
+    font-size:14px;
+    transition:.18s;
+}
+
+.btn:active{
+    transform:scale(.98);
+}
+
+.btn-primary{
+    background:#ff1744;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#e9143d;
+}
+
+.btn-secondary{
+    background:#f0f1f3;
+    color:#222;
+}
+
+.btn-secondary:hover{
+    background:#e5e6e8;
+}
+
+.btn-danger{
+    background:#fff0f2;
+    color:#e4002b;
+}
+
+.btn-danger:hover{
+    background:#ffe1e6;
+}
+
+.btn-full{
+    width:100%;
+}
+
+.sum-area{
+    margin-top:5px;
+}
+
+.sum-input{
+    font-size:18px;
+    font-weight:600;
+    height:56px;
+}
+
+.sum-help{
+    font-size:12px;
+    color:#888;
+    margin-top:7px;
+}
+
+.sum-actions{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.sum-actions .btn{
+    flex:1;
+}
+
+.selected-orders{
+    margin-top:20px;
+}
+
+.selected-title{
+    font-size:12px;
+    font-weight:800;
+    color:#666;
+    margin-bottom:9px;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+}
+
+.selected-list{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.selected-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:11px 13px;
+    border:1px solid #eee;
+    border-radius:10px;
+    background:#fafafa;
+}
+
+.selected-item .number{
+    font-weight:800;
+}
+
+.selected-item .value{
+    font-weight:700;
+}
+
+.selected-item.missing{
+    background:#fff5f5;
+    border-color:#ffd6d6;
+}
+
+.selected-item.missing .value{
+    color:#e53935;
+}
+
+.total-box{
+    margin-top:18px;
+    border-radius:15px;
+    background:#171717;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.total-label{
+    color:#aaa;
+    font-size:12px;
+    font-weight:600;
+}
+
+.total-value{
+    font-size:29px;
+    font-weight:800;
+    margin-top:3px;
+}
+
+.register-form{
+    margin-top:2px;
+}
+
+.list-card{
+    margin-top:20px;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    padding-left:40px;
+}
+
+.search-icon{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#999;
+    font-size:15px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+    margin-top:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+
+thead th{
+    text-align:left;
+    padding:13px 12px;
+    font-size:11px;
+    color:#888;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    border-bottom:1px solid #eee;
+}
+
+tbody td{
+    padding:14px 12px;
+    border-bottom:1px solid #f0f0f0;
+    font-size:14px;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.order-number{
+    font-weight:800;
+}
+
+.order-value{
+    font-weight:700;
+}
+
+.actions{
+    display:flex;
+    gap:7px;
+}
+
+.action-btn{
+    height:34px;
+    border:0;
+    border-radius:8px;
+    padding:0 10px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.edit-btn{
+    background:#f1f1f1;
+    color:#333;
+}
+
+.delete-btn{
+    background:#fff0f2;
+    color:#e4002b;
+}
+
+.empty{
+    text-align:center;
+    padding:35px 15px;
+    color:#999;
+    font-size:14px;
+}
+
+.counter{
+    background:#f1f1f1;
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:11px;
+    font-weight:700;
+    color:#666;
+}
+
+.toast-container{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.toast{
+    background:#171717;
+    color:#fff;
+    padding:13px 16px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+    animation:toastIn .2s ease;
+}
+
+.toast.success{
+    background:#159447;
+}
+
+.toast.error{
+    background:#d9213f;
+}
+
+@keyframes toastIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:850px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    .header-content{
+        padding:14px 15px;
+    }
+
+    .container{
+        padding:20px 14px 40px;
+    }
+
+    .page-title h2{
+        font-size:23px;
+    }
+
+    .card{
+        padding:17px;
+        border-radius:15px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .sum-actions{
+        flex-direction:column;
+    }
+
+    .total-value{
+        font-size:25px;
+    }
+
+    .logo{
+        width:42px;
+        height:42px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div class="top">
-  <div class="brand">Store<span>PRO</span></div>
-  <input id="search" placeholder="Pesquisar produtos..." oninput="renderProducts()">
-  <div class="spacer"></div><span id="who" class="muted">Sua loja digital</span>
-  <button class="outline" onclick="logout()">Sair</button>
-</div>
-<div id="toastbox" class="toastbox"></div>
-<section id="auth" class="auth">
-  <div class="panel">
-    <h1>Entre na Store<span style="color:var(--red)">PRO</span></h1>
-    <p class="muted">Crie seu perfil para comprar ou anunciar produtos.</p>
-    
-    <div class="steps"><span id="step1" class="on">1. Conta</span><span id="step2">2. Perfil</span><span id="step3">3. Recebimento</span></div>
-    <div id="reg1">
-      <label>Nome de usuário</label><input id="ruser" placeholder="Como você quer aparecer">
-      <label>E-mail</label><input id="remail" type="email" placeholder="voce@exemplo.com">
-      <label>Crie sua senha</label><input id="rpass" type="password" placeholder="Crie uma senha segura">
-      <button class="primary" style="width:100%" onclick="nextStep(2)">Continuar</button>
-      
+
+<header class="header">
+    <div class="header-content">
+
+        <div class="logo-area">
+            <div class="logo">GG</div>
+
+            <div class="logo-text">
+                <h1>Gela Guela</h1>
+                <span>Sistema de Caixa</span>
+            </div>
+        </div>
+
+        <div id="connectionStatus" class="status">
+            <span class="status-dot"></span>
+            <span id="connectionText">Conectando...</span>
+        </div>
+
     </div>
-    <div id="reg2" class="hidden">
-      <label>Nome completo</label><input id="rname" placeholder="Nome e sobrenome">
-      <div class="two"><div><label>Telefone (opcional)</label><input id="rphone" placeholder="(00) 00000-0000"></div><div><label>CPF (opcional)</label><input id="rcpf" placeholder="Digite seu CPF, se necessário"></div></div>
-      <label>Endereço (opcional)</label><input id="raddress" placeholder="Rua, número, cidade">
-      <div class="row"><button class="outline" onclick="nextStep(1)">Voltar</button><button class="primary" onclick="nextStep(3)">Continuar</button></div>
+</header>
+
+
+<main class="container">
+
+    <div class="page-title">
+        <h2>Caixa</h2>
+        <p>Cadastre os pedidos e some vários pedidos de uma vez.</p>
     </div>
-    <div id="reg3" class="hidden">
-      <h3>Dados de recebimento</h3>
-      <p class="muted">Você pode adicionar sua chave de recebimento depois.</p>
-      <label>Chave PIX (opcional)</label><input id="rpix" placeholder="Sua chave PIX">
-      <label>Como quer usar a Store PRO?</label><select id="rrole"><option value="both">Comprar e vender</option><option value="seller">Vender</option><option value="buyer">Comprar</option></select>
-      <div class="row"><button class="outline" onclick="nextStep(2)">Voltar</button><button class="primary" onclick="register()">Criar perfil</button></div>
+
+
+    <div class="grid">
+
+        <!-- SOMAR PEDIDOS -->
+        <section class="card">
+
+            <div class="card-title">
+                <h3>Somar pedidos</h3>
+                <span>Caixa</span>
+            </div>
+
+            <div class="sum-area">
+
+                <label class="label">
+                    Números dos pedidos
+                </label>
+
+                <input
+                    id="entradaPedidos"
+                    class="input sum-input"
+                    type="text"
+                    placeholder="Ex.: 1, 3, 7"
+                    autocomplete="off"
+                >
+
+                <div class="sum-help">
+                    Você pode separar por vírgula, espaço ou +.
+                </div>
+
+                <div class="sum-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="somarPedidos()"
+                    >
+                        Somar pedidos
+                    </button>
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="limparSoma()"
+                    >
+                        Limpar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="selected-orders">
+
+                <div class="selected-title">
+                    Pedidos selecionados
+                </div>
+
+                <div
+                    id="pedidosSelecionados"
+                    class="selected-list"
+                >
+                    <div class="empty">
+                        Digite os números dos pedidos para começar.
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="total-box">
+
+                <div>
+                    <div class="total-label">
+                        TOTAL
+                    </div>
+
+                    <div id="totalValor" class="total-value">
+                        R$ 0,00
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CADASTRAR PEDIDO -->
+        <section class="card">
+
+            <div class="card-title">
+                <h3>Cadastrar pedido</h3>
+                <span>Novo / editar</span>
+            </div>
+
+            <div class="register-form">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label class="label">
+                            Número do pedido
+                        </label>
+
+                        <input
+                            id="numeroPedido"
+                            class="input"
+                            type="number"
+                            min="1"
+                            step="1"
+                            placeholder="Ex.: 1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="label">
+                            Valor
+                        </label>
+
+                        <input
+                            id="valorPedido"
+                            class="input"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="Ex.: 15,50"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="btnSalvar"
+                    class="btn btn-primary btn-full"
+                    onclick="salvarPedido()"
+                >
+                    Adicionar pedido
+                </button>
+
+
+                <button
+                    id="btnCancelarEdicao"
+                    class="btn btn-secondary btn-full"
+                    onclick="cancelarEdicao()"
+                    style="display:none;margin-top:8px;"
+                >
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </section>
+
     </div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-    <h3>Já tem perfil neste navegador?</h3>
-    <input id="loginEmail" type="email" placeholder="E-mail cadastrado">
-    <input id="loginPass" type="password" placeholder="Senha da plataforma">
-    <button class="dark" style="width:100%" onclick="login()">Entrar</button>
-    <p class="small"></p>
-  </div>
-</section>
-<div id="app" class="wrap hidden">
-  <div class="layout">
-    <aside class="side">
-      <button onclick="showView('market')">🛍️ Marketplace</button>
-      <button onclick="showView('seller')">📊 Painel do vendedor</button>
-      <button onclick="showView('add')">＋ Anunciar produto</button>
-      <button onclick="showView('orders')">📦 Meus pedidos</button>
-      <button onclick="showView('profile')">👤 Meu perfil</button>
-      <button id="adminNav" class="hidden" onclick="showView('admin')">⚙️ Administração</button>
-    </aside>
-    <main>
-      
-      <section id="v-market">
-        <div class="hero"><span class="badge">MARKETPLACE DIGITAL</span><h1>Descubra produtos. Compartilhe o que você cria.</h1><p>Seu espaço para encontrar produtos digitais e divulgar suas criações.</p></div>
-        <h2>Produtos anunciados</h2><div id="products" class="grid"></div>
-      </section>
-      <section id="v-seller" class="hidden">
-        <h1>Painel do vendedor</h1><p class="muted">Acompanhe os indicadores e a atividade da sua loja.</p>
-        <div class="stats"><div class="stat"><span class="muted">Pedidos recebidos</span><b id="salesCount">0</b></div><div class="stat"><span class="muted">Saldo simulado</span><b id="balance">R$ 0,00</b></div><div class="stat"><span class="muted">Pedidos</span><b id="orderCount">0</b></div></div>
-        <h3 style="margin-top:20px">Atividade recente</h3><div id="activity"></div>
-        <div class="panel"><h3>Plano da loja</h3><p class="muted">Escolha o plano para ver os dados PIX. A confirmação do pagamento precisa ser feita manualmente; este site não verifica transferências automaticamente.</p><label>Escolha seu plano</label><select id="plan" onchange="showPlanPix()"><option value="monthly">Mensal — R$ 6,00</option><option value="annual">Anual — R$ 12,99</option></select><div id="planPix" class="demo"><b>Chave PIX (CPF)</b><p style="font-size:18px;margin:8px 0 12px">100.130.942-11</p><button class="outline" onclick="copyPlanPix()">Copiar chave PIX</button></div><button class="dark" onclick="requestPayout()">Registrar escolha do plano</button><div id="payoutMsg" class="small" style="margin-top:10px"></div></div>
-      </section>
-      <section id="v-add" class="hidden">
-        <h1>Anunciar produto</h1><p class="muted">Cadastre seu produto para exibi-lo no marketplace.</p>
-        <div class="panel"><label>Nome do produto</label><input id="pname" placeholder="Ex.: Pack de presets">
-          <label>Descrição / bio do produto</label><textarea id="pdesc" rows="4" placeholder="Explique o que o comprador recebe"></textarea>
-          <div class="two"><div><label>Preço (R$)</label><input id="pprice" type="number" min="0.01" step="0.01" placeholder="13,00"></div><div><label>Categoria</label><select id="pcat"><option>Digital</option><option>Artes e design</option><option>Áudio</option><option>Cursos</option><option>Outros</option></select></div></div>
-          <label>Imagem do produto</label><input id="pimage" type="file" accept="image/*"><p class="small">Aceita imagens em alta resolução. O arquivo será otimizado automaticamente para carregar mais rápido.</p>
-          <label>Chave PIX (opcional)</label><input id="ppix" placeholder="Sua chave PIX">
-          <button class="primary" onclick="addProduct()">Publicar anúncio</button></div>
-        <h3 style="margin-top:20px">Seus anúncios</h3><div id="myProducts"></div>
-      </section>
-      <section id="v-orders" class="hidden"><h1>Meus pedidos</h1><div id="orders"></div></section>
-      <section id="v-profile" class="hidden"><h1>Meu perfil</h1><div class="panel" id="profile"></div></section>
-      <section id="v-admin" class="hidden"><h1>Administração</h1><h3>Pedidos</h3><div id="adminOrders"></div><h3>Solicitações de saque</h3><div id="adminPayouts"></div></section>
-    </main>
-  </div>
-</div>
-<div id="detailModal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:18px">
- <div class="panel" style="max-width:600px;width:100%;max-height:90vh;overflow:auto"><button class="outline" onclick="closeDetail()" style="float:right">Fechar</button><div id="detailContent"></div></div>
-</div>
+
+
+    <!-- LISTA DE PEDIDOS -->
+    <section class="card list-card">
+
+        <div class="card-title">
+
+            <h3>Pedidos cadastrados</h3>
+
+            <span id="contadorPedidos" class="counter">
+                0 pedidos
+            </span>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                🔎
+            </span>
+
+            <input
+                id="pesquisaPedidos"
+                class="input"
+                type="text"
+                placeholder="Pesquisar número do pedido..."
+                oninput="renderizarPedidos()"
+            >
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPedidos">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<div id="toastContainer" class="toast-container"></div>
+
+
 <script>
-const KEY='storepro_demo_v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'null')||{users:[],products:[],orders:[],payouts:[],events:[]};
-let user=null, timer=null, activeProduct=null, simulationInterval=null;
-const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function toast(title,msg=''){let e=document.createElement('div');e.className='toast';e.innerHTML='<small>'+esc(title)+'</small>'+esc(msg||'Confira os detalhes desta atividade.');document.getElementById('toastbox').appendChild(e);setTimeout(()=>e.remove(),5000)}
-function nextStep(n){for(let i=1;i<=3;i++){document.getElementById('reg'+i).classList.toggle('hidden',i!==n);document.getElementById('step'+i).classList.toggle('on',i===n)}}
-function register(){
- const username=document.getElementById('ruser').value.trim(),email=document.getElementById('remail').value.trim().toLowerCase(),pass=document.getElementById('rpass').value,name=document.getElementById('rname').value.trim();
- if(!username||!email.includes('@')||pass.length<6||!name){toast('Confira os dados','Preencha nome de usuário, e-mail, senha (6+ caracteres) e nome completo.');return}
- if(state.users.some(u=>u.email===email)){toast('Conta existente','Entre usando o formulário abaixo.');return}
- user={id:Date.now(),username,email,pass,name,phone:document.getElementById('rphone').value.trim(),role:document.getElementById('rrole').value,pix:document.getElementById('rpix').value.trim(),demoBalance:0,sales:0};
- state.users.push(user);save();enter()
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCWw0TPhKAjPeL3bvd-BzaQYG5SJNtxsL4",
+    authDomain: "gincanaescola-d4f8c.firebaseapp.com",
+    databaseURL: "https://gincanaescola-d4f8c-default-rtdb.firebaseio.com",
+    projectId: "gincanaescola-d4f8c",
+    storageBucket: "gincanaescola-d4f8c.firebasestorage.app",
+    messagingSenderId: "398666603611",
+    appId: "1:398666603611:web:747110504778fc85a2337e",
+    measurementId: "G-TEH737FZHZ"
+};
+
+
+firebase.initializeApp(firebaseConfig);
+
+const database = firebase.database();
+
+/*
+   Banco separado para o Gela Guela.
+   Não interfere no antigo "store_db".
+*/
+const pedidosRef = database.ref("gela_guela/pedidos");
+
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+let pedidos = {};
+let pedidoEditando = null;
+
+
+/* =========================================================
+   CONEXÃO
+========================================================= */
+
+const connectionRef = database.ref(".info/connected");
+
+connectionRef.on("value", function(snapshot){
+
+    const status = document.getElementById("connectionStatus");
+    const text = document.getElementById("connectionText");
+
+    if(snapshot.val() === true){
+
+        status.classList.add("online");
+        status.classList.remove("offline");
+
+        text.textContent = "Online";
+
+    }else{
+
+        status.classList.remove("online");
+        status.classList.add("offline");
+
+        text.textContent = "Offline";
+    }
+
+});
+
+
+/* =========================================================
+   CARREGAR PEDIDOS EM TEMPO REAL
+========================================================= */
+
+pedidosRef.on("value", function(snapshot){
+
+    pedidos = snapshot.val() || {};
+
+    renderizarPedidos();
+
+    /*
+       Se já houver algo digitado na soma,
+       recalcula automaticamente.
+    */
+    const entrada = document.getElementById("entradaPedidos").value.trim();
+
+    if(entrada){
+        somarPedidos(false);
+    }
+
+});
+
+
+/* =========================================================
+   MOEDA
+========================================================= */
+
+function formatarMoeda(valor){
+
+    return new Intl.NumberFormat("pt-BR", {
+        style:"currency",
+        currency:"BRL"
+    }).format(Number(valor) || 0);
+
 }
-function login(){const email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;
- if(email==='admin@store.demo'&&pass==='demo-admin-2026'){user={id:'admin',username:'Admin',email,role:'admin',name:'Administrador',demoBalance:0,sales:0};enter();return}
- user=state.users.find(u=>u.email===email&&u.pass===pass);if(!user){toast('Não foi possível entrar','Confira seu e-mail e senha.');return}enter()}
-function enter(){document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('who').textContent=user.username;document.getElementById('adminNav').classList.toggle('hidden',user.role!=='admin');renderAll();showView('market');if(user.role!=='admin'&&state.products.some(p=>p.ownerId===user.id))startSimulation()}
-function logout(){stopSimulation();user=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden')}
-function showView(name){['market','seller','add','orders','profile','admin'].forEach(v=>document.getElementById('v-'+v).classList.toggle('hidden',v!==name));if(name==='market')renderProducts();if(name==='seller')renderSeller();if(name==='add')renderMyProducts();if(name==='orders')renderOrders();if(name==='profile')renderProfile();if(name==='admin')renderAdmin()}
-function renderAll(){renderProducts();renderSeller();renderMyProducts();renderOrders();renderProfile()}
-function renderProducts(){let q=(document.getElementById('search')?.value||'').toLowerCase();let ps=state.products.filter(p=>(p.name+' '+p.desc+' '+p.category).toLowerCase().includes(q));document.getElementById('products').innerHTML=ps.length?ps.map(p=>`<article class="product" onclick="openDetail(${p.id})"><img src="${p.image||''}" alt=""><div class="pad"><span class="badge">${esc(p.category)}</span><h3 style="margin:9px 0">${esc(p.name)}</h3><p class="muted">Vendedor: ${esc(p.sellerName)}</p><div class="price">${money(p.price)}</div><p class="small">Produto</p></div></article>`).join(''):'<div class="empty">Ainda não há produtos. Entre como vendedor e publique um anúncio de teste.</div>'}
-function openDetail(id){activeProduct=id;let p=state.products.find(x=>x.id===id);if(!p)return;document.getElementById('detailContent').innerHTML=`<img src="${p.image||''}" style="width:100%;max-height:280px;object-fit:contain;border-radius:10px"><span class="badge">${esc(p.category)}</span><h2>${esc(p.name)}</h2><div class="price">${money(p.price)}</div><p>${esc(p.desc)}</p><p class="muted">Vendedor: ${esc(p.sellerName)}</p><div class="demo">O pedido será registrado. Para confirmar uma compra, é necessário concluir o pagamento.</div><button class="primary" onclick="placeOrder(${p.id})" ${user.role==='admin'?'disabled':''}>Continuar pedido</button>`;document.getElementById('detailModal').classList.remove('hidden')}
-function closeDetail(){document.getElementById('detailModal').classList.add('hidden')}
-function placeOrder(id){let p=state.products.find(x=>x.id===id);if(!p)return;if(p.ownerId===user.id){toast('Este é seu anúncio','Não é possível comprar seu próprio produto.');return}state.orders.push({id:Date.now(),productId:id,productName:p.name,price:p.price,buyerId:user.id,buyerName:user.username,sellerId:p.ownerId,sellerName:p.sellerName,status:'aguardando_pagamento',simulated:false,date:new Date().toISOString()});save();closeDetail();toast('Pedido registrado',p.name+' · '+money(p.price));renderAll()}
-function addProduct(){if(user.role==='admin'){toast('Use um perfil vendedor','O perfil administrador não publica anúncios.');return}let name=document.getElementById('pname').value.trim(),desc=document.getElementById('pdesc').value.trim(),price=Number(document.getElementById('pprice').value),file=document.getElementById('pimage').files[0];if(!name||!desc||!Number.isFinite(price)||price<=0){toast('Confira o anúncio','Nome, descrição e preço positivo são obrigatórios.');return}const finish=image=>{state.products.unshift({id:Date.now(),ownerId:user.id,sellerName:user.username,name,desc,price,category:document.getElementById('pcat').value,image,pix:document.getElementById('ppix').value.trim(),createdAt:new Date().toISOString()});try{save()}catch(err){state.products.shift();toast('Armazenamento cheio','A imagem foi selecionada, mas o navegador está sem espaço. Tente uma imagem menor ou limpe dados antigos.');return}['pname','pdesc','pprice','pimage','ppix'].forEach(id=>document.getElementById(id).value='');toast('Anúncio publicado','Seu anúncio já aparece no marketplace.');renderAll();startSimulation()};if(file){if(!file.type.startsWith('image/')){toast('Arquivo inválido','Escolha um arquivo de imagem.');return}const reader=new FileReader();reader.onerror=()=>toast('Falha ao abrir imagem','Tente selecionar a imagem novamente.');reader.onload=()=>{const img=new Image();img.onerror=()=>toast('Imagem inválida','Não foi possível processar este arquivo.');img.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.82);if(data.length>1800000)data=canvas.toDataURL('image/jpeg',.68);finish(data)};img.src=reader.result};reader.readAsDataURL(file)}else finish('')}
-function renderMyProducts(){let el=document.getElementById('myProducts');if(!el)return;let ps=state.products.filter(p=>p.ownerId===user.id);el.innerHTML=ps.length?ps.map(p=>`<div class="listitem"><b>${esc(p.name)}</b><p class="muted">${money(p.price)} · ${esc(p.category)}</p><button class="danger" onclick="deleteProduct(${p.id})">Excluir anúncio</button></div>`).join(''):'<div class="empty">Você ainda não publicou produtos.</div>'}
-function deleteProduct(id){if(!confirm('Deseja excluir este anúncio?'))return;state.products=state.products.filter(p=>p.id!==id);save();renderAll()}
-function renderOrders(){let el=document.getElementById('orders');if(!el)return;let arr=state.orders.filter(o=>o.buyerId===user.id||o.sellerId===user.id);el.innerHTML=arr.length?arr.slice().reverse().map(o=>`<div class="listitem"><b>${esc(o.productName)}</b><p>${money(o.price)} · <span class="badge">${esc(o.status)}</span></p><p class="muted">${o.buyerId===user.id?'Você fez este pedido.':'Pedido recebido de '+esc(o.buyerName)+'.'}${o.simulated?' · Compra simulada':''} · ${new Date(o.date).toLocaleString('pt-BR')}</p></div>`).join(''):'<div class="empty">Nenhum pedido ainda.</div>'}
-function renderSeller(){if(!user)return;let mine=state.orders.filter(o=>o.sellerId===user.id);let simulated=mine.filter(o=>o.simulated);let balance=simulated.reduce((sum,o)=>sum+Number(o.price||0),0);document.getElementById('salesCount').textContent=mine.length;document.getElementById('balance').textContent=money(balance);document.getElementById('orderCount').textContent=mine.length;let ev=state.events.filter(e=>e.userId===user.id).slice().reverse().slice(0,12);document.getElementById('activity').innerHTML=ev.length?ev.map(e=>`<div class="listitem"><b>${esc(e.title)}</b><p class="muted">${esc(e.message)}</p><span class="small">${new Date(e.date).toLocaleString('pt-BR')}</span></div>`).join(''):'<div class="empty">As compras simuladas aparecerão aqui depois que você publicar um produto.</div>';showPlanPix()}
-function updateSimulationInterval(){if(simulationInterval)startSimulation()}
-function startSimulation(){if(timer){clearTimeout(timer);timer=null}let mine=state.products.filter(p=>p.ownerId===user?.id);if(!mine.length){return}let minutes=1;if(simulationInterval===null)simulationInterval=minutes;let schedule=()=>{simulatePurchase();let jitter=(minutes===2||minutes===10||minutes===30)?Math.random()*minutes*60000:minutes*60000;timer=setTimeout(schedule,Math.max(15000,jitter))};timer=setTimeout(schedule,15000)}
-function stopSimulation(){if(timer){clearTimeout(timer);timer=null}simulationInterval=null}
-function simulatePurchase(){if(!user)return;let mine=state.products.filter(p=>p.ownerId===user.id);if(!mine.length){stopSimulation();return}let p=mine[Math.floor(Math.random()*mine.length)];let buyers=['Cliente 284','Cliente 517','Cliente 632','Cliente 841','Cliente 906'];let buyerName=buyers[Math.floor(Math.random()*buyers.length)];state.orders.push({id:Date.now(),productId:p.id,productName:p.name,price:Number(p.price),buyerId:'sim-'+Date.now(),buyerName,sellerId:user.id,sellerName:user.username,status:'pedido de teste',simulated:true,date:new Date().toISOString()});state.events.push({id:Date.now()+1,userId:user.id,title:'🛍️ Novo pedido de teste',message:'Registro automático de teste para '+p.name+' no valor de '+money(p.price)+'.',amount:p.price,date:new Date().toISOString()});try{save()}catch(err){toast('Não foi possível salvar','O armazenamento do navegador está cheio.');stopSimulation();return}renderSeller();renderOrders();if(document.getElementById('v-admin')&&!document.getElementById('v-admin').classList.contains('hidden'))renderAdmin();toast('Pedido de teste registrado',p.name+' · '+money(p.price))}
-function showPlanPix(){let el=document.getElementById('planPix');if(el)el.classList.remove('hidden')}
-function copyPlanPix(){const key='100.130.942-11';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(key).then(()=>toast('Chave PIX copiada',key)).catch(()=>toast('Chave PIX',key));}else toast('Chave PIX',key)}
-function requestPayout(){let plan=document.getElementById('plan').value;let item={id:Date.now(),userId:user.id,userName:user.username,plan,amount:plan==='monthly'?6:12.99,status:'aguardando confirmação manual do PIX',pixKey:'100.130.942-11',date:new Date().toISOString()};state.payouts.push(item);save();document.getElementById('payoutMsg').textContent='Plano selecionado. Faça o PIX de '+money(item.amount)+' para a chave 100.130.942-11 e aguarde a confirmação manual. Este site não confirma pagamentos automaticamente.';toast('Plano selecionado','Chave PIX: 100.130.942-11');renderAdmin()}
-function renderProfile(){document.getElementById('profile').innerHTML=`<h3>${esc(user.name||user.username)}</h3><p>${esc(user.email)}</p><p class="muted">Tipo de perfil: ${esc(user.role)}</p><p class="muted">Chave de recebimento cadastrada: ${user.pix?'sim':'não'}</p>`}
-function renderAdmin(){if(!user||user.role!=='admin')return;document.getElementById('adminOrders').innerHTML=state.orders.length?state.orders.slice().reverse().map(o=>`<div class="listitem"><b>${esc(o.productName)}</b><p>${money(o.price)} · comprador ${esc(o.buyerName)} · vendedor ${esc(o.sellerName)}</p><span class="badge">${o.simulated?'SIMULAÇÃO':'PEDIDO'}</span></div>`).join(''):'<div class="empty">Nenhum pedido registrado.</div>';document.getElementById('adminPayouts').innerHTML=state.payouts.length?state.payouts.slice().reverse().map(p=>`<div class="listitem"><b>${esc(p.userName)}</b><p>Plano ${p.plan==='monthly'?'mensal':'anual'} · ${money(p.amount)}</p><span class="badge">${esc(p.status)}</span></div>`).join(''):'<div class="empty">Nenhuma solicitação registrada.</div>'}
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+function formatarData(timestamp){
+
+    if(!timestamp){
+        return "-";
+    }
+
+    const data = new Date(timestamp);
+
+    return data.toLocaleDateString("pt-BR") +
+        " " +
+        data.toLocaleTimeString("pt-BR", {
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function mostrarToast(mensagem, tipo = ""){
+
+    const container = document.getElementById("toastContainer");
+
+    const toast = document.createElement("div");
+
+    toast.className = "toast " + tipo;
+
+    toast.textContent = mensagem;
+
+    container.appendChild(toast);
+
+    setTimeout(function(){
+
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(10px)";
+
+        setTimeout(function(){
+            toast.remove();
+        },200);
+
+    },2500);
+
+}
+
+
+/* =========================================================
+   VALOR
+========================================================= */
+
+function converterValor(valor){
+
+    if(typeof valor !== "string"){
+        valor = String(valor);
+    }
+
+    valor = valor
+        .trim()
+        .replace(/\s/g,"")
+        .replace("R$","");
+
+    /*
+       Aceita:
+
+       15,50
+       15.50
+       R$15,50
+    */
+
+    if(valor.includes(",") && valor.includes(".")){
+
+        /*
+           Exemplo:
+           1.250,50
+        */
+
+        valor = valor
+            .replace(/\./g,"")
+            .replace(",", ".");
+
+    }else{
+
+        valor = valor.replace(",", ".");
+
+    }
+
+    const numero = parseFloat(valor);
+
+    return numero;
+
+}
+
+
+/* =========================================================
+   SALVAR / ATUALIZAR PEDIDO
+========================================================= */
+
+async function salvarPedido(){
+
+    const numeroInput =
+        document.getElementById("numeroPedido");
+
+    const valorInput =
+        document.getElementById("valorPedido");
+
+    const numero = parseInt(
+        numeroInput.value,
+        10
+    );
+
+    const valor = converterValor(
+        valorInput.value
+    );
+
+
+    if(!Number.isInteger(numero) || numero <= 0){
+
+        mostrarToast(
+            "Digite um número de pedido válido.",
+            "error"
+        );
+
+        numeroInput.focus();
+
+        return;
+    }
+
+
+    if(!Number.isFinite(valor) || valor < 0){
+
+        mostrarToast(
+            "Digite um valor válido.",
+            "error"
+        );
+
+        valorInput.focus();
+
+        return;
+    }
+
+
+    const chave = String(numero);
+
+    const jaExiste = pedidos[chave] !== undefined;
+
+
+    /*
+       Se estiver criando um novo pedido
+       e já existir, pergunta se quer atualizar.
+    */
+
+    if(jaExiste && pedidoEditando === null){
+
+        const confirmar = confirm(
+            "O pedido #" +
+            numero +
+            " já existe.\n\nDeseja atualizar o valor dele?"
+        );
+
+        if(!confirmar){
+            return;
+        }
+
+    }
+
+
+    try{
+
+        await pedidosRef.child(chave).set({
+
+            numero:numero,
+
+            valor:Number(valor.toFixed(2)),
+
+            criadoEm:
+                pedidos[chave]?.criadoEm ||
+                Date.now(),
+
+            atualizadoEm:Date.now()
+
+        });
+
+
+        if(pedidoEditando !== null){
+
+            mostrarToast(
+                "Pedido #" + numero + " atualizado.",
+                "success"
+            );
+
+        }else{
+
+            mostrarToast(
+                "Pedido #" + numero + " cadastrado.",
+                "success"
+            );
+
+        }
+
+
+        cancelarEdicao();
+
+
+    }catch(error){
+
+        console.error(error);
+
+        mostrarToast(
+            "Não foi possível salvar o pedido.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   EDITAR PEDIDO
+========================================================= */
+
+function editarPedido(numero){
+
+    const pedido = pedidos[String(numero)];
+
+    if(!pedido){
+        return;
+    }
+
+
+    pedidoEditando = String(numero);
+
+
+    document.getElementById("numeroPedido").value =
+        pedido.numero;
+
+    document.getElementById("valorPedido").value =
+        Number(pedido.valor).toFixed(2).replace(".", ",");
+
+
+    document.getElementById("btnSalvar").textContent =
+        "Salvar alterações";
+
+
+    document.getElementById("btnCancelarEdicao").style.display =
+        "block";
+
+
+    document.getElementById("numeroPedido").focus();
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   CANCELAR EDIÇÃO
+========================================================= */
+
+function cancelarEdicao(){
+
+    pedidoEditando = null;
+
+
+    document.getElementById("numeroPedido").value = "";
+
+    document.getElementById("valorPedido").value = "";
+
+
+    document.getElementById("btnSalvar").textContent =
+        "Adicionar pedido";
+
+
+    document.getElementById("btnCancelarEdicao").style.display =
+        "none";
+
+}
+
+
+/* =========================================================
+   EXCLUIR PEDIDO
+========================================================= */
+
+async function excluirPedido(numero){
+
+    const pedido = pedidos[String(numero)];
+
+    if(!pedido){
+        return;
+    }
+
+
+    const confirmar = confirm(
+        "Excluir o pedido #" +
+        numero +
+        "?\n\nValor: " +
+        formatarMoeda(pedido.valor)
+    );
+
+
+    if(!confirmar){
+        return;
+    }
+
+
+    try{
+
+        await pedidosRef
+            .child(String(numero))
+            .remove();
+
+
+        mostrarToast(
+            "Pedido #" + numero + " excluído.",
+            "success"
+        );
+
+
+        /*
+           Se estava editando o mesmo pedido,
+           limpa o formulário.
+        */
+
+        if(
+            pedidoEditando !== null &&
+            String(pedidoEditando) === String(numero)
+        ){
+            cancelarEdicao();
+        }
+
+
+    }catch(error){
+
+        console.error(error);
+
+        mostrarToast(
+            "Não foi possível excluir o pedido.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ESCAPAR HTML
+========================================================= */
+
+function escapeHtml(text){
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================================
+   RENDERIZAR LISTA
+========================================================= */
+
+function renderizarPedidos(){
+
+    const tbody =
+        document.getElementById("listaPedidos");
+
+    const pesquisa =
+        document
+            .getElementById("pesquisaPedidos")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    let lista = Object.values(pedidos);
+
+
+    /*
+       Ordenar pelo número do pedido
+    */
+
+    lista.sort(function(a,b){
+
+        return Number(a.numero) - Number(b.numero);
+
+    });
+
+
+    /*
+       Pesquisa
+    */
+
+    if(pesquisa){
+
+        lista = lista.filter(function(pedido){
+
+            return String(pedido.numero)
+                .includes(pesquisa);
+
+        });
+
+    }
+
+
+    document.getElementById("contadorPedidos").textContent =
+        Object.keys(pedidos).length +
+        (
+            Object.keys(pedidos).length === 1
+                ? " pedido"
+                : " pedidos"
+        );
+
+
+    if(lista.length === 0){
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    <div class="empty">
+                        ${
+                            Object.keys(pedidos).length === 0
+                            ? "Nenhum pedido cadastrado ainda."
+                            : "Nenhum pedido encontrado."
+                        }
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    tbody.innerHTML = lista.map(function(pedido){
+
+        return `
+            <tr>
+
+                <td>
+                    <span class="order-number">
+                        #${escapeHtml(pedido.numero)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="order-value">
+                        ${formatarMoeda(pedido.valor)}
+                    </span>
+                </td>
+
+                <td>
+                    ${formatarData(
+                        pedido.atualizadoEm ||
+                        pedido.criadoEm
+                    )}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <button
+                            class="action-btn edit-btn"
+                            onclick="editarPedido(${Number(pedido.numero)})"
+                        >
+                            Editar
+                        </button>
+
+                        <button
+                            class="action-btn delete-btn"
+                            onclick="excluirPedido(${Number(pedido.numero)})"
+                        >
+                            Excluir
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+/* =========================================================
+   OBTER NÚMEROS DIGITADOS
+========================================================= */
+
+function obterNumerosEntrada(){
+
+    const entrada =
+        document
+            .getElementById("entradaPedidos")
+            .value
+            .trim();
+
+
+    if(!entrada){
+        return [];
+    }
+
+
+    /*
+       Aceita:
+
+       1,3,5
+       1 + 3 + 5
+       1 3 5
+       1;3;5
+       1
+       3
+       5
+    */
+
+    const encontrados =
+        entrada.match(/\d+/g) || [];
+
+
+    const numeros = encontrados
+        .map(function(valor){
+            return parseInt(valor,10);
+        })
+        .filter(function(numero){
+            return Number.isInteger(numero) && numero > 0;
+        });
+
+
+    /*
+       Remove números repetidos.
+       Exemplo:
+       1,3,3,5
+       vira:
+       1,3,5
+    */
+
+    return [...new Set(numeros)];
+
+}
+
+
+/* =========================================================
+   SOMAR PEDIDOS
+========================================================= */
+
+function somarPedidos(mostrarMensagem = true){
+
+    const numeros =
+        obterNumerosEntrada();
+
+
+    const container =
+        document.getElementById("pedidosSelecionados");
+
+
+    const totalElement =
+        document.getElementById("totalValor");
+
+
+    if(numeros.length === 0){
+
+        container.innerHTML = `
+            <div class="empty">
+                Digite os números dos pedidos para começar.
+            </div>
+        `;
+
+        totalElement.textContent =
+            formatarMoeda(0);
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+    let html = "";
+
+    let encontrados = 0;
+
+    let faltando = 0;
+
+
+    numeros.forEach(function(numero){
+
+        const pedido =
+            pedidos[String(numero)];
+
+
+        if(pedido){
+
+            const valor =
+                Number(pedido.valor) || 0;
+
+
+            total += valor;
+
+            encontrados++;
+
+
+            html += `
+                <div class="selected-item">
+
+                    <div class="number">
+                        Pedido #${escapeHtml(numero)}
+                    </div>
+
+                    <div class="value">
+                        ${formatarMoeda(valor)}
+                    </div>
+
+                </div>
+            `;
+
+        }else{
+
+            faltando++;
+
+
+            html += `
+                <div class="selected-item missing">
+
+                    <div class="number">
+                        Pedido #${escapeHtml(numero)}
+                    </div>
+
+                    <div class="value">
+                        Não cadastrado
+                    </div>
+
+                </div>
+            `;
+
+        }
+
+    });
+
+
+    container.innerHTML = html;
+
+
+    totalElement.textContent =
+        formatarMoeda(total);
+
+
+    if(
+        mostrarMensagem &&
+        faltando > 0
+    ){
+
+        mostrarToast(
+            encontrados +
+            " pedido(s) encontrado(s) e " +
+            faltando +
+            " não cadastrado(s).",
+            "error"
+        );
+
+    }else if(
+        mostrarMensagem &&
+        encontrados > 0
+    ){
+
+        mostrarToast(
+            "Total calculado com sucesso.",
+            "success"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LIMPAR SOMA
+========================================================= */
+
+function limparSoma(){
+
+    document.getElementById(
+        "entradaPedidos"
+    ).value = "";
+
+
+    document.getElementById(
+        "pedidosSelecionados"
+    ).innerHTML = `
+        <div class="empty">
+            Digite os números dos pedidos para começar.
+        </div>
+    `;
+
+
+    document.getElementById(
+        "totalValor"
+    ).textContent =
+        formatarMoeda(0);
+
+
+    document.getElementById(
+        "entradaPedidos"
+    ).focus();
+
+}
+
+
+/* =========================================================
+   ENTER NO CAMPO DE SOMA
+========================================================= */
+
+document
+    .getElementById("entradaPedidos")
+    .addEventListener("keydown", function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            somarPedidos();
+
+        }
+
+    });
+
+
+/* =========================================================
+   ENTER NO NÚMERO DO PEDIDO
+========================================================= */
+
+document
+    .getElementById("numeroPedido")
+    .addEventListener("keydown", function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            document
+                .getElementById("valorPedido")
+                .focus();
+
+        }
+
+    });
+
+
+/* =========================================================
+   ENTER NO VALOR
+========================================================= */
+
+document
+    .getElementById("valorPedido")
+    .addEventListener("keydown", function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            salvarPedido();
+
+        }
+
+    });
+
 </script>
+
 </body>
 </html>

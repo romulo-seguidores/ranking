@@ -3,131 +3,58 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GG Chat</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111;color:white;
+ font-family:Arial,sans-serif
 }
-
-body {
-    margin: 0;
-    background: #111;
-    color: white;
-    font-family: Arial, sans-serif;
+header{
+ background:#181818;padding:16px;
+ border-bottom:1px solid #333;
+ display:flex;justify-content:space-between;
+ align-items:center
 }
-
-header {
-    background: #181818;
-    padding: 15px;
-    border-bottom: 1px solid #333;
+header h1{margin:0;font-size:23px}
+main{max-width:800px;margin:15px auto;padding:10px}
+.box{
+ background:#1b1b1b;border:1px solid #333;
+ border-radius:7px;padding:15px;margin-bottom:15px
 }
-
-header h1 {
-    margin: 0;
-    font-size: 22px;
+input,button{
+ width:100%;padding:12px;margin:5px 0;
+ border:1px solid #444;border-radius:5px;
+ background:#101010;color:white;font-size:15px
 }
-
-main {
-    max-width: 850px;
-    margin: 20px auto;
-    padding: 10px;
+button{background:#292929;cursor:pointer}
+button.primary{background:#176b3a}
+.hidden{display:none!important}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0}
+.row button{width:auto}
+.avatar{
+ width:48px;height:48px;border-radius:50%;
+ object-fit:cover;background:#333
 }
-
-.box {
-    background: #1b1b1b;
-    border: 1px solid #333;
-    border-radius: 5px;
-    padding: 15px;
-    margin-bottom: 15px;
+.small{font-size:12px;color:#aaa}
+#messages{
+ height:350px;overflow-y:auto;
+ background:#101010;border:1px solid #333;
+ padding:10px;border-radius:5px
 }
-
-input, button {
-    width: 100%;
-    padding: 11px;
-    margin: 5px 0;
-    border: 1px solid #444;
-    border-radius: 4px;
-    background: #101010;
-    color: white;
+.message{
+ padding:10px;border-bottom:1px solid #333;
+ overflow-wrap:anywhere
 }
-
-button {
-    background: #292929;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #383838;
-}
-
-.primary {
-    background: #176b3a;
-}
-
-.hidden {
-    display: none !important;
-}
-
-#messages {
-    height: 300px;
-    overflow-y: auto;
-    background: #101010;
-    border: 1px solid #333;
-    padding: 10px;
-}
-
-.message {
-    padding: 8px;
-    border-bottom: 1px solid #333;
-    overflow-wrap: anywhere;
-}
-
-.small {
-    color: #aaa;
-    font-size: 12px;
-}
-
-.avatar {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #333;
-}
-
-.row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.row input {
-    flex: 1;
-}
-
-.row button {
-    width: auto;
-}
-
-video {
-    width: 100%;
-    background: black;
-}
-
-@media(max-width:600px) {
-    main {
-        margin: 5px auto;
-    }
-
-    .row {
-        flex-wrap: wrap;
-    }
-
-    .row button {
-        flex: 1;
-    }
+.message strong{color:#8bc7ff}
+.time{font-size:11px;color:#888;margin-top:5px}
+#notice{color:#ffcc66;font-size:13px}
+@media(max-width:500px){
+ .row{flex-wrap:wrap}
+ .row button{flex:1}
 }
 </style>
 </head>
@@ -135,117 +62,63 @@ video {
 <body>
 
 <header>
-    <h1>GG Chat</h1>
-    <span id="status">Desconectado</span>
+ <h1>GG Chat</h1>
+ <span id="status">Desconectado</span>
 </header>
 
 <main>
 
 <!-- LOGIN -->
 <section id="login" class="box">
-    <h2>Entrar no GG Chat</h2>
-
-    <input id="email" type="email" placeholder="Seu e-mail">
-    <input id="password" type="password" placeholder="Sua senha">
-
-    <button class="primary" id="loginBtn">Entrar</button>
-    <button id="registerBtn">Criar conta</button>
+ <h2>Entrar no GG Chat</h2>
+ <input id="email" type="email" placeholder="Seu e-mail">
+ <input id="password" type="password" placeholder="Sua senha">
+ <button class="primary" id="loginBtn">Entrar</button>
+ <button id="registerBtn">Criar conta</button>
+ <p id="notice"></p>
 </section>
 
-<!-- AGUARDANDO APROVAÇÃO -->
-<section id="waiting" class="box hidden">
-    <h2>Aguardando aprovação</h2>
-    <p>Seu pedido para entrar no grupo foi enviado.</p>
-    <button id="logoutWaiting">Sair</button>
-</section>
-
-<!-- APLICATIVO -->
+<!-- CHAT -->
 <section id="app" class="hidden">
 
-    <!-- PERFIL -->
-    <div class="box">
-        <h2>Meu perfil</h2>
+ <div class="box">
+  <h2>Meu perfil</h2>
+  <div class="row">
+   <img id="avatar" class="avatar" alt="Foto">
+   <div>
+    <strong id="displayName">Usuário</strong>
+    <div id="userEmail" class="small"></div>
+   </div>
+  </div>
+  <input id="nameInput" placeholder="Seu nome">
+  <input id="photoInput" placeholder="URL da sua foto">
+  <button id="saveProfile">Salvar perfil</button>
+  <button id="logoutBtn">Sair da conta</button>
+ </div>
 
-        <div class="row">
-            <img id="avatar" class="avatar" alt="Foto">
-            <div>
-                <strong id="displayName">Usuário</strong>
-                <div id="userEmail" class="small"></div>
-            </div>
-        </div>
+ <div class="box">
+  <h2>Grupos</h2>
+  <div class="row">
+   <input id="groupId" placeholder="Código do grupo">
+   <button id="openGroup">Entrar</button>
+  </div>
+  <p class="small">Compartilhe o convite com seus amigos.</p>
+  <input id="inviteLink" readonly>
+  <button id="copyInvite">Copiar convite</button>
+ </div>
 
-        <input id="nameInput" placeholder="Seu nome">
-        <input id="photoInput" placeholder="URL da foto de perfil">
+ <div class="box">
+  <h2>Chat</h2>
+  <p class="small" id="currentGroup">Grupo: geral</p>
+  <div id="messages">Carregando...</div>
 
-        <button id="saveProfile">Salvar perfil</button>
-        <button id="logoutBtn">Sair da conta</button>
-    </div>
-
-    <!-- GRUPO -->
-    <div class="box">
-        <h2>Grupo</h2>
-
-        <div class="row">
-            <input id="groupId" placeholder="Código do grupo">
-            <button id="openGroup">Abrir</button>
-        </div>
-
-        <p class="small">
-            Compartilhe o link para convidar pessoas.
-            A entrada depende de aprovação.
-        </p>
-
-        <input id="inviteLink" readonly>
-        <button id="copyInvite">Copiar convite</button>
-
-        <div id="adminArea" class="hidden">
-            <h3>Pedidos de entrada</h3>
-            <div id="requests"></div>
-        </div>
-    </div>
-
-    <!-- MENSAGENS -->
-    <div class="box">
-        <h2>Mensagens</h2>
-        <p class="small" id="currentGroup"></p>
-
-        <div id="messages"></div>
-
-        <div class="row">
-            <input id="messageInput" placeholder="Digite uma mensagem...">
-            <button class="primary" id="sendBtn">Enviar</button>
-        </div>
-    </div>
-
-    <!-- CHAMADAS -->
-    <div class="box">
-        <h2>Chamadas</h2>
-
-        <p class="small">
-            Área experimental de chamadas de voz e vídeo.
-        </p>
-
-        <button id="voiceBtn">Iniciar chamada de voz</button>
-        <button id="videoBtn">Iniciar chamada de vídeo</button>
-        <button id="hangupBtn">Desligar</button>
-
-        <video id="remoteVideo" autoplay playsinline></video>
-        <audio id="remoteAudio" autoplay></audio>
-    </div>
-
-    <!-- PRIVACIDADE -->
-    <div class="box">
-        <h2>Privacidade</h2>
-
-        <p class="small">
-            Este painel não altera seu endereço IP e não funciona
-            como VPN. Para alterar o IP, utilize um serviço VPN
-            confiável no dispositivo.
-        </p>
-    </div>
+  <div class="row" style="margin-top:10px">
+   <input id="messageInput" placeholder="Digite uma mensagem...">
+   <button class="primary" id="sendBtn">Enviar</button>
+  </div>
+ </div>
 
 </section>
-
 </main>
 
 <script type="module">
@@ -254,483 +127,363 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-    getDatabase,
-    ref,
-    set,
-    get,
-    push,
-    onValue,
-    remove
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+ getDatabase,
+ ref,
+ set,
+ get,
+ push,
+ onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
-/* CONFIGURAÇÃO ORIGINAL DO FIREBASE */
+/* FIREBASE ORIGINAL */
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCWw0TPhKAjPeL3bvd-BzaQYG5SJNtxsL4",
-    authDomain: "gincanaescola-d4f8c.firebaseapp.com",
-    databaseURL: "https://gincanaescola-d4f8c-default-rtdb.firebaseio.com",
-    projectId: "gincanaescola-d4f8c",
-    storageBucket: "gincanaescola-d4f8c.firebasestorage.app",
-    messagingSenderId: "398666603611",
-    appId: "1:398666603611:web:747110504778fc85a2337e",
-    measurementId: "G-TEH737FZHZ"
+ apiKey: "AIzaSyCWw0TPhKAjPeL3bvd-BzaQYG5SJNtxsL4",
+ authDomain: "gincanaescola-d4f8c.firebaseapp.com",
+ databaseURL: "https://gincanaescola-d4f8c-default-rtdb.firebaseio.com",
+ projectId: "gincanaescola-d4f8c",
+ storageBucket: "gincanaescola-d4f8c.firebasestorage.app",
+ messagingSenderId: "398666603611",
+ appId: "1:398666603611:web:747110504778fc85a2337e",
+ measurementId: "G-TEH737FZHZ"
 };
 
 
 /* INICIALIZAÇÃO */
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getDatabase(firebaseApp);
 
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let activeGroup = "geral";
 let stopMessages = null;
-let stopRequests = null;
-let localStream = null;
-let pc = null;
-let stopCall = null;
-
-/* COLOQUE AQUI O UID DO ADMINISTRADOR */
-const ADMIN_UID = "tYhXXm6wY8TULAxzRM3YbMQOdWN2";
+let authVersion = 0;
 
 
-/* FUNÇÕES */
+/* CAMINHOS DO BANCO */
 
-function show(id, visible = true) {
-    $(id).classList.toggle("hidden", !visible);
+function messagesPath(){
+ return `store_db/groups/${activeGroup}/messages`;
 }
 
-function status(text) {
-    $("status").textContent = text;
-}
-
-function clean(value) {
-    return String(value || "").replace(/[.#$[\]]/g, "_");
+function profilePath(uid){
+ return `store_db/profiles/${uid}`;
 }
 
 
-/* ENTRAR NO GRUPO */
+/* INTERFACE */
 
-async function enterGroup(group) {
+function show(id,visible){
+ $(id).classList.toggle("hidden",!visible);
+}
 
-    activeGroup = clean(group || "geral");
+function setStatus(value){
+ $("status").textContent = value;
+}
 
-    $("groupId").value = activeGroup;
-    $("currentGroup").textContent = "Grupo: " + activeGroup;
+function cleanGroup(value){
+ return String(value || "geral")
+  .trim()
+  .replace(/[.#$[\]/]/g,"_")
+  .slice(0,50) || "geral";
+}
 
-    $("inviteLink").value =
-        location.origin +
-        location.pathname +
-        "?group=" +
-        encodeURIComponent(activeGroup);
+function updateInvite(){
+ $("inviteLink").value =
+  location.origin + location.pathname +
+  "?group=" + encodeURIComponent(activeGroup);
+}
 
-    const member = await get(
-        ref(db, `groups/${activeGroup}/members/${currentUser.uid}`)
-    );
 
-    if (!member.exists()) {
+/* ABRIR GRUPO */
 
-        await set(
-            ref(db, `groups/${activeGroup}/requests/${currentUser.uid}`),
-            {
-                uid: currentUser.uid,
-                email: currentUser.email,
-                createdAt: Date.now()
-            }
-        );
+async function enterGroup(group){
 
-        show("app", false);
-        show("waiting");
-        status("Aguardando aprovação");
+ if(!currentUser) return;
 
-        return;
-    }
+ activeGroup = cleanGroup(group);
 
-    show("waiting", false);
-    show("app");
+ $("groupId").value = activeGroup;
+ $("currentGroup").textContent = "Grupo: " + activeGroup;
 
-    loadMessages();
-    loadRequests();
+ updateInvite();
+
+ loadMessages();
 }
 
 
 /* CARREGAR MENSAGENS */
 
-function loadMessages() {
+function loadMessages(){
 
-    if (stopMessages) stopMessages();
+ if(stopMessages){
+  stopMessages();
+  stopMessages = null;
+ }
 
-    const box = $("messages");
-    box.innerHTML = "";
+ const box = $("messages");
+ box.textContent = "Carregando mensagens...";
 
-    stopMessages = onValue(
-        ref(db, `groups/${activeGroup}/messages`),
-        snapshot => {
+ stopMessages = onValue(
+  ref(db,messagesPath()),
 
-            box.innerHTML = "";
+  snapshot => {
 
-            snapshot.forEach(child => {
+   box.innerHTML = "";
 
-                const message = child.val() || {};
+   if(!snapshot.exists()){
+    box.textContent = "Nenhuma mensagem ainda. Comece a conversa!";
+    return;
+   }
 
-                const div = document.createElement("div");
-                div.className = "message";
+   snapshot.forEach(child => {
 
-                const name = document.createElement("strong");
-                name.textContent = (message.name || "Usuário") + ": ";
+    const message = child.val() || {};
 
-                const text = document.createElement("span");
-                text.textContent = message.text || "";
+    const div = document.createElement("div");
+    div.className = "message";
 
-                const time = document.createElement("div");
-                time.className = "small";
-                time.textContent = message.createdAt
-                    ? new Date(message.createdAt).toLocaleString()
-                    : "";
+    const name = document.createElement("strong");
+    name.textContent = (message.name || "Usuário") + ": ";
 
-                div.append(name, text, time);
-                box.appendChild(div);
+    const content = document.createElement("span");
+    content.textContent = message.text || "";
 
-            });
+    const time = document.createElement("div");
+    time.className = "time";
 
-            box.scrollTop = box.scrollHeight;
-        }
-    );
+    time.textContent = message.createdAt
+     ? new Date(message.createdAt).toLocaleString("pt-BR")
+     : "";
+
+    div.append(name,content,time);
+    box.appendChild(div);
+
+   });
+
+   box.scrollTop = box.scrollHeight;
+
+  },
+
+  error => {
+   box.textContent = "Erro ao carregar: " + error.message;
+  }
+ );
 }
 
 
 /* ENVIAR MENSAGEM */
 
-async function sendMessage() {
+async function sendMessage(){
 
-    const text = $("messageInput").value.trim();
+ if(!currentUser) return;
 
-    if (!text || !currentUser) return;
+ const text = $("messageInput").value.trim();
 
-    await push(
-        ref(db, `groups/${activeGroup}/messages`),
-        {
-            uid: currentUser.uid,
-            name: $("displayName").textContent,
-            text: text,
-            createdAt: Date.now()
-        }
-    );
+ if(!text) return;
 
-    $("messageInput").value = "";
-}
+ if(text.length > 2000){
+  alert("A mensagem é muito grande.");
+  return;
+ }
 
+ const button = $("sendBtn");
+ button.disabled = true;
 
-/* PEDIDOS DE ENTRADA */
+ try{
 
-function loadRequests() {
+  await push(ref(db,messagesPath()),{
+   uid: currentUser.uid,
+   name: $("displayName").textContent,
+   text: text,
+   createdAt: Date.now()
+  });
 
-    if (stopRequests) stopRequests();
+  $("messageInput").value = "";
 
-    const isAdmin =
-        currentUser.uid === ADMIN_UID && ADMIN_UID !== "";
-
-    show("adminArea", isAdmin);
-
-    if (!isAdmin) return;
-
-    stopRequests = onValue(
-        ref(db, `groups/${activeGroup}/requests`),
-        snapshot => {
-
-            const area = $("requests");
-            area.innerHTML = "";
-
-            if (!snapshot.exists()) {
-                area.textContent = "Nenhum pedido.";
-                return;
-            }
-
-            snapshot.forEach(child => {
-
-                const request = child.val();
-
-                const row = document.createElement("div");
-                row.className = "row";
-
-                const label = document.createElement("span");
-                label.textContent = request.email || request.uid;
-
-                const button = document.createElement("button");
-                button.textContent = "Aprovar";
-
-                button.onclick = async () => {
-
-                    await set(
-                        ref(db,
-                            `groups/${activeGroup}/members/${request.uid}`
-                        ),
-                        {
-                            uid: request.uid,
-                            approvedAt: Date.now()
-                        }
-                    );
-
-                    await remove(
-                        ref(db,
-                            `groups/${activeGroup}/requests/${request.uid}`
-                        )
-                    );
-                };
-
-                row.append(label, button);
-                area.appendChild(row);
-
-            });
-        }
-    );
+ }catch(error){
+  alert("Não foi possível enviar: " + error.message);
+ }finally{
+  button.disabled = false;
+ }
 }
 
 
 /* SALVAR PERFIL */
 
-async function saveProfile() {
+async function saveProfile(){
 
-    const name =
-        $("nameInput").value.trim() ||
-        currentUser.email.split("@")[0];
+ if(!currentUser) return;
 
-    const photo = $("photoInput").value.trim();
+ const name =
+  $("nameInput").value.trim() ||
+  currentUser.email.split("@")[0];
 
-    await set(
-        ref(db, `profiles/${currentUser.uid}`),
-        {
-            name,
-            photo,
-            email: currentUser.email
-        }
-    );
+ const photo = $("photoInput").value.trim();
 
-    $("displayName").textContent = name;
-    $("avatar").src = photo || "";
+ try{
+
+  await set(ref(db,profilePath(currentUser.uid)),{
+   name: name,
+   photo: photo
+  });
+
+  $("displayName").textContent = name;
+  $("avatar").src = photo || "";
+
+  alert("Perfil salvo!");
+
+ }catch(error){
+  alert("Erro ao salvar perfil: " + error.message);
+ }
 }
 
 
-/* CHAMADAS EXPERIMENTAIS */
+/* CARREGAR PERFIL */
 
-async function startCall(video) {
+async function loadProfile(user){
 
-    try {
+ const snapshot = await get(
+  ref(db,profilePath(user.uid))
+ );
 
-        localStream = await navigator.mediaDevices.getUserMedia({
-            audio: true,
-            video: video
-        });
+ const profile = snapshot.val() || {};
 
-        pc = new RTCPeerConnection({
-            iceServers: [
-                { urls: "stun:stun.l.google.com:19302" }
-            ]
-        });
+ $("displayName").textContent =
+  profile.name || user.email.split("@")[0];
 
-        localStream.getTracks().forEach(track => {
-            pc.addTrack(track, localStream);
-        });
+ $("userEmail").textContent = user.email;
 
-        pc.ontrack = event => {
-
-            if (video) {
-                $("remoteVideo").srcObject = event.streams[0];
-            } else {
-                $("remoteAudio").srcObject = event.streams[0];
-            }
-        };
-
-        const callRef = push(
-            ref(db, `groups/${activeGroup}/calls`)
-        );
-
-        pc.onicecandidate = event => {
-
-            if (event.candidate) {
-
-                push(
-                    ref(
-                        db,
-                        `groups/${activeGroup}/calls/${callRef.key}/callerCandidates`
-                    ),
-                    event.candidate.toJSON()
-                );
-            }
-        };
-
-        const offer = await pc.createOffer();
-
-        await pc.setLocalDescription(offer);
-
-        await set(callRef, {
-            caller: currentUser.uid,
-            offer: {
-                type: offer.type,
-                sdp: offer.sdp
-            },
-            createdAt: Date.now(),
-            video: video
-        });
-
-        status("Chamada iniciada");
-
-        stopCall = onValue(
-            ref(db, `groups/${activeGroup}/calls/${callRef.key}/answer`),
-            async snapshot => {
-
-                if (
-                    snapshot.exists() &&
-                    !pc.currentRemoteDescription
-                ) {
-                    await pc.setRemoteDescription(
-                        new RTCSessionDescription(snapshot.val())
-                    );
-                }
-            }
-        );
-
-    } catch (error) {
-
-        alert("Erro na chamada: " + error.message);
-    }
+ $("nameInput").value = profile.name || "";
+ $("photoInput").value = profile.photo || "";
+ $("avatar").src = profile.photo || "";
 }
 
 
-/* DESLIGAR */
+/* LOGIN */
 
-async function hangup() {
+$("loginBtn").onclick = async () => {
 
-    if (stopCall) stopCall();
+ const email = $("email").value.trim();
+ const password = $("password").value;
 
-    if (pc) {
-        pc.close();
-        pc = null;
-    }
+ if(!email || !password){
+  alert("Preencha o e-mail e a senha.");
+  return;
+ }
 
-    if (localStream) {
-
-        localStream.getTracks().forEach(track => {
-            track.stop();
-        });
-
-        localStream = null;
-    }
-
-    $("remoteVideo").srcObject = null;
-    $("remoteAudio").srcObject = null;
-
-    status("Conectado");
-}
-
-
-/* BOTÕES */
-
-$("loginBtn").onclick = () => {
-
-    signInWithEmailAndPassword(
-        auth,
-        $("email").value,
-        $("password").value
-    ).catch(error => alert(error.message));
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  alert("Erro no login: " + error.message);
+ }
 };
 
 
-$("registerBtn").onclick = () => {
+/* CADASTRO */
 
-    createUserWithEmailAndPassword(
-        auth,
-        $("email").value,
-        $("password").value
-    ).catch(error => alert(error.message));
+$("registerBtn").onclick = async () => {
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  alert("Preencha o e-mail e a senha.");
+  return;
+ }
+
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  alert("Erro no cadastro: " + error.message);
+ }
 };
 
 
-$("logoutBtn").onclick =
-$("logoutWaiting").onclick = () => signOut(auth);
+/* SAIR */
 
+$("logoutBtn").onclick = () => signOut(auth);
+
+
+/* BOTÕES DO CHAT */
 
 $("sendBtn").onclick = sendMessage;
 
-$("messageInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") sendMessage();
+$("messageInput").addEventListener("keydown",event=>{
+ if(event.key === "Enter") sendMessage();
 });
-
-
-$("openGroup").onclick = () => {
-    enterGroup($("groupId").value);
-};
-
-
-$("copyInvite").onclick = () => {
-
-    navigator.clipboard.writeText($("inviteLink").value)
-        .then(() => alert("Convite copiado."));
-};
-
 
 $("saveProfile").onclick = saveProfile;
 
-$("voiceBtn").onclick = () => startCall(false);
+$("openGroup").onclick = () => {
+ enterGroup($("groupId").value);
+};
 
-$("videoBtn").onclick = () => startCall(true);
+$("copyInvite").onclick = async () => {
+ try{
+  await navigator.clipboard.writeText($("inviteLink").value);
+  alert("Convite copiado!");
+ }catch(error){
+  alert("Não foi possível copiar o convite.");
+ }
+};
 
-$("hangupBtn").onclick = hangup;
 
+/* ESTADO DE LOGIN */
 
-/* VERIFICAR LOGIN */
+onAuthStateChanged(auth,async user=>{
 
-onAuthStateChanged(auth, async user => {
+ const version = ++authVersion;
 
-    currentUser = user;
+ currentUser = user;
 
-    show("login", !user);
-    show("app", false);
-    show("waiting", false);
+ if(stopMessages){
+  stopMessages();
+  stopMessages = null;
+ }
 
-    if (!user) {
-        status("Desconectado");
-        return;
-    }
+ show("login",!user);
+ show("app",!!user);
 
-    status("Conectado");
+ if(!user){
+  setStatus("Desconectado");
+  return;
+ }
 
-    const snapshot = await get(
-        ref(db, `profiles/${user.uid}`)
-    );
+ setStatus("Conectado");
 
-    const profile = snapshot.val() || {};
+ try{
 
-    $("displayName").textContent =
-        profile.name || user.email.split("@")[0];
+  await loadProfile(user);
 
-    $("userEmail").textContent = user.email;
+  if(version !== authVersion || currentUser !== user) return;
 
-    $("nameInput").value = profile.name || "";
-    $("photoInput").value = profile.photo || "";
-    $("avatar").src = profile.photo || "";
+  const params = new URLSearchParams(location.search);
 
-    const params = new URLSearchParams(location.search);
+  await enterGroup(params.get("group") || "geral");
 
-    await enterGroup(params.get("group") || "geral");
+ }catch(error){
+
+  if(version !== authVersion) return;
+
+  setStatus("Erro de conexão");
+  alert("Erro ao abrir o chat: " + error.message);
+ }
 
 });
 
 </script>
-
 </body>
 </html>
